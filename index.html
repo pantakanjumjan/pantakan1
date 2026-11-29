@@ -510,6 +510,36 @@
       border: 1px solid var(--line-strong);
       background: var(--surface-3);
       flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .teacher-thumb:hover {
+      border-color: var(--volt-line);
+    }
+
+    .teacher-thumb:active {
+      transform: scale(0.95);
+    }
+
+    .photo-preview-frame {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1 / 1;
+      margin: 14px auto 0;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid var(--volt-line);
+      background: var(--surface-3);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .photo-preview-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
     }
 
     /* Primary & Secondary Buttons */
@@ -1403,15 +1433,12 @@
               ? teachers.map(t => {
                   const canPick = t.id && !t.id.startsWith('custom_');
                   const imgTag = `<img class="${isPair ? 'portrait-pair' : 'portrait-single'}" src="${escapeHtmlAttr(getTeacherPortraitSrc(t))}" alt="${escapeHtmlAttr(t.name)}" />`;
-                  if (canPick) {
-                    return `
-                      <button class="portrait-btn" data-pick-photo="${t.id}" title="เปลี่ยนรูป ${escapeHtmlAttr(t.name)}" type="button">
-                        ${imgTag}
-                        <span class="portrait-edit-tag">รูป</span>
-                      </button>
-                    `;
-                  }
-                  return imgTag;
+                  return `
+                    <button class="portrait-btn" data-view-photo="${escapeHtmlAttr(t.id)}" data-view-photo-name="${escapeHtmlAttr(t.name)}" title="กดดูรูป ${escapeHtmlAttr(t.name)}" type="button">
+                      ${imgTag}
+                      ${canPick ? '<span class="portrait-edit-tag">ดูรูป</span>' : ''}
+                    </button>
+                  `;
                 }).join('')
               : `<img class="portrait-single" src="${escapeHtmlAttr(svgAvatarDataUrl({ id: 't1', name: c.name }))}" alt="" />`;
 
@@ -1488,11 +1515,12 @@
         return `
           <div class="panel">
             <div style="display:flex;gap:14px;align-items:center;">
-              <img class="teacher-thumb" src="${escapeHtmlAttr(getTeacherPortraitSrc(t))}" alt="${escapeHtmlAttr(t.name)}" />
+              <img class="teacher-thumb" data-view-photo="${t.id}" data-view-photo-name="${escapeHtmlAttr(t.name)}" title="กดดูรูปใหญ่" src="${escapeHtmlAttr(getTeacherPortraitSrc(t))}" alt="${escapeHtmlAttr(t.name)}" />
               <div style="min-width:0;flex:1;">
                 <div style="font-size:14.5px;font-weight:700;">${t.name}</div>
-                <div class="hint" style="margin-top:2px;">ไฟล์แนะนำบน GitHub: <span class="mono">${t.id}.jpg</span></div>
+                <div class="hint" style="margin-top:2px;">แตะที่รูปเพื่อขยายดูเต็มจอ · ไฟล์ <span class="mono">${t.id}.jpg</span></div>
                 <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-sm" data-view-photo="${t.id}" data-view-photo-name="${escapeHtmlAttr(t.name)}" type="button">ดูรูปใหญ่</button>
                   <button class="btn btn-volt btn-sm" data-pick-photo="${t.id}" type="button">อัปโหลดรูป</button>
                   ${state.photos[t.id] ? `<button class="btn btn-sm" data-clear-photo="${t.id}" type="button">ลบรูปที่อัป</button>` : ''}
                 </div>
@@ -1634,6 +1662,50 @@
       document.getElementById('modal-backdrop').classList.add('hidden');
     }
 
+    function openTeacherPhotoModal(teacherId, fallbackName) {
+      state.editingCourseCode = null;
+      const teacher = FACULTY.find(t => t.id === teacherId) || {
+        id: teacherId || 'custom_teacher',
+        name: fallbackName || 'อาจารย์ผู้สอน',
+        role: 'อาจารย์ผู้สอน'
+      };
+      const canManage = Boolean(teacher.id && !teacher.id.startsWith('custom_'));
+      const assigned = state.courses.filter(c => (c.teacher || '').includes(teacher.name));
+      const coursesText = assigned.length
+        ? assigned.map(c => `${c.code} ${c.name} (${c.term})`).join(' · ')
+        : 'รายวิชาในหลักสูตรเทคโนโลยีไฟฟ้า สป69/16';
+
+      document.getElementById('modal-sheet').innerHTML = `
+        <div class="row-between">
+          <div style="min-width:0;">
+            <div class="mono" style="font-size:11.5px;font-weight:700;color:var(--volt-bright);">
+              ${canManage ? `FACULTY PORTRAIT · ${teacher.id.toUpperCase()}` : 'FACULTY PORTRAIT'}
+            </div>
+            <div style="font-size:16px;font-weight:700;margin-top:3px;">${teacher.name}</div>
+          </div>
+          <button class="ghost-btn" data-close-modal type="button">ปิด</button>
+        </div>
+
+        <div class="photo-preview-frame">
+          <img src="${escapeHtmlAttr(getTeacherPortraitSrc(teacher))}" alt="${escapeHtmlAttr(teacher.name)}" />
+        </div>
+
+        <div class="panel" style="margin-top:16px;padding:12px 14px;">
+          <div class="kicker">รายวิชาที่สอน</div>
+          <div style="font-size:12.5px;color:var(--ink);margin-top:4px;">${coursesText}</div>
+        </div>
+
+        ${canManage ? `
+          <div style="display:flex;gap:10px;margin-top:16px;">
+            <button class="btn btn-volt" style="flex:1;" data-pick-photo="${teacher.id}" type="button">เปลี่ยนรูปอาจารย์</button>
+            ${state.photos[teacher.id] ? `<button class="btn" data-clear-photo="${teacher.id}" type="button">ลบรูปที่อัป</button>` : ''}
+          </div>
+        ` : ''}
+      `;
+
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+    }
+
     function saveCourseFromModal() {
       const course = state.courses.find(c => c.code === state.editingCourseCode);
       if (!course) return;
@@ -1670,6 +1742,9 @@
           state.photos[teacherId] = canvas.toDataURL('image/jpeg', 0.84);
           persist();
           render();
+          if (!document.getElementById('modal-backdrop').classList.contains('hidden') && !state.editingCourseCode) {
+            openTeacherPhotoModal(teacherId);
+          }
           showToast('อัปเดตรูปอาจารย์เรียบร้อย');
         };
         img.src = reader.result;
@@ -1936,6 +2011,12 @@
         return;
       }
 
+      const viewPhoto = e.target.closest('[data-view-photo]');
+      if (viewPhoto) {
+        openTeacherPhotoModal(viewPhoto.dataset.viewPhoto, viewPhoto.dataset.viewPhotoName);
+        return;
+      }
+
       if (e.target.closest('[data-close-modal]') || e.target.id === 'modal-backdrop') {
         closeModal();
         return;
@@ -1982,9 +2063,13 @@
 
       const clearPhoto = e.target.closest('[data-clear-photo]');
       if (clearPhoto) {
-        delete state.photos[clearPhoto.dataset.clearPhoto];
+        const targetId = clearPhoto.dataset.clearPhoto;
+        delete state.photos[targetId];
         persist();
         render();
+        if (!document.getElementById('modal-backdrop').classList.contains('hidden') && !state.editingCourseCode) {
+          openTeacherPhotoModal(targetId);
+        }
         showToast('ลบรูปที่อัปโหลดแล้ว');
         return;
       }

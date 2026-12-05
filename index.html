@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#08090C" />
+  <meta name="theme-color" content="#090B0E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="EE สป69/16" />
@@ -20,10 +20,10 @@
        Obsidian matte surfaces, 1px hairline borders, subtle top-edge rim
        ===================================================================== */
     :root {
-      --bg: #08090C;
-      --surface: #101217;
-      --elevated: #161920;
-      --elevated-2: #1C2029;
+      --bg: #090B0E;
+      --surface: #11151C;
+      --elevated: #171C26;
+      --elevated-2: #1E2431;
       --hairline: rgba(255, 255, 255, 0.08);
       --hairline-hi: rgba(255, 255, 255, 0.15);
       --rim: inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -554,6 +554,95 @@
     .timeline-node.st-passed { border-color: var(--ok); background: var(--ok); }
     .timeline-node.st-active { border-color: var(--volt-hi); background: var(--volt); }
 
+    /* Holiday Alert Banner & Conflict Strip */
+    .holiday-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 14px;
+      border-radius: var(--r-md);
+      background: var(--volt-dim);
+      border: 1px solid var(--volt-line);
+      box-shadow: var(--rim);
+    }
+
+    .holiday-banner.urgent {
+      background: var(--bad-dim);
+      border-color: var(--bad-line);
+    }
+
+    .holiday-banner.calm {
+      background: var(--surface);
+      border-color: var(--hairline-hi);
+    }
+
+    .holiday-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--volt-hi);
+      border: 1px solid var(--volt-line);
+    }
+
+    .holiday-banner.urgent .holiday-icon {
+      background: rgba(239, 68, 68, 0.2);
+      color: #FCA5A5;
+      border-color: var(--bad-line);
+    }
+
+    .holiday-banner.calm .holiday-icon {
+      background: var(--elevated);
+      color: var(--ink-sub);
+      border-color: var(--hairline-hi);
+    }
+
+    .holiday-conflict-strip {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      background: var(--bad-dim);
+      border: 1px solid var(--bad-line);
+      color: #FCA5A5;
+      font-size: 11.5px;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .holiday-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .holiday-pill.soon {
+      background: var(--bad-dim);
+      color: #FCA5A5;
+      border: 1px solid var(--bad-line);
+    }
+
+    .holiday-pill.upcoming {
+      background: var(--volt-dim);
+      color: var(--volt-hi);
+      border: 1px solid var(--volt-line);
+    }
+
+    .holiday-pill.past {
+      background: var(--elevated);
+      color: var(--ink-dim);
+      border: 1px solid var(--hairline);
+    }
+
     .portrait-mini {
       width: 44px;
       height: 44px;
@@ -971,9 +1060,9 @@
       },
       {
         code: '5105302', name: 'อิเล็กทรอนิกส์อุตสาหกรรม', cr: 3, hours: '2-2-5', term: '1/2569',
-        status: 'idle', grade: '',
+        status: 'active', grade: '',
         days: '15, 22, 29 พ.ย. 69 / 13, 20, 27 ธ.ค. 69', start: '07:00', end: '19:00',
-        room: 'สป13-302', section: 'หมู่ 30', teacher: 'ผศ.ธวัชชัย สอนสนาม, ผศ.สถาพร จำรัสเลิศลักษณ์', note: ''
+        room: 'สป13-302', section: 'หมู่ 30', teacher: 'ผศ.ธวัชชัย สอนสนาม, ผศ.สถาพร จำรัสเลิศลักษณ์', note: 'กำลังเรียน'
       },
 
       {
@@ -1029,17 +1118,17 @@
     ];
 
     const HOLIDAYS = [
-      { date: '24 พ.ค. 69', reason: 'วันวิสาขบูชา' },
-      { date: '31 พ.ค. 69', reason: 'วันหยุดชดเชยวันวิสาขบูชา' },
-      { date: '7 มิ.ย. 69', reason: 'วันหยุดชดเชยวันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าฯ พระบรมราชินี' },
-      { date: '26 ก.ค. 69', reason: 'วันอาสาฬหบูชา' },
-      { date: '2 ส.ค. 69', reason: 'วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว' },
-      { date: '30 ส.ค. 69', reason: 'งดการเรียนการสอน วันซ้อมรับพระราชทานปริญญาบัตร' },
-      { date: '11 ต.ค. 69', reason: 'วันหยุดชดเชยวันคล้ายวันสวรรคต ร.9' },
-      { date: '25 ต.ค. 69', reason: 'วันปิยมหาราช' },
-      { date: '6 ธ.ค. 69', reason: 'วันหยุดชดเชยวันคล้ายวันพระราชสมภพ ร.9' },
-      { date: '3 ม.ค. 70', reason: 'วันขึ้นปีใหม่' },
-      { date: '21 ก.พ. 70', reason: 'งดการเรียนการสอน วันมาฆบูชา' }
+      { date: '24 พ.ค. 69', iso: '2026-05-24', reason: 'วันวิสาขบูชา' },
+      { date: '31 พ.ค. 69', iso: '2026-05-31', reason: 'วันหยุดชดเชยวันวิสาขบูชา' },
+      { date: '7 มิ.ย. 69', iso: '2026-06-07', reason: 'วันหยุดชดเชยวันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าฯ พระบรมราชินี' },
+      { date: '26 ก.ค. 69', iso: '2026-07-26', reason: 'วันอาสาฬหบูชา' },
+      { date: '2 ส.ค. 69', iso: '2026-08-02', reason: 'วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว' },
+      { date: '30 ส.ค. 69', iso: '2026-08-30', reason: 'งดการเรียนการสอน วันซ้อมรับพระราชทานปริญญาบัตร' },
+      { date: '11 ต.ค. 69', iso: '2026-10-11', reason: 'วันหยุดชดเชยวันคล้ายวันสวรรคต ร.9' },
+      { date: '25 ต.ค. 69', iso: '2026-10-25', reason: 'วันปิยมหาราช' },
+      { date: '6 ธ.ค. 69', iso: '2026-12-06', reason: 'วันหยุดชดเชยวันคล้ายวันพระราชสมภพ ร.9' },
+      { date: '3 ม.ค. 70', iso: '2027-01-03', reason: 'วันขึ้นปีใหม่' },
+      { date: '21 ก.พ. 70', iso: '2027-02-21', reason: 'งดการเรียนการสอน วันมาฆบูชา' }
     ];
 
     const state = {
@@ -1051,6 +1140,7 @@
       courses: [],
       photos: {},
       bundledPhotos: {},
+      migrated5105302: false,
       pendingPhotoTeacherId: null,
       editingCourseCode: null
     };
@@ -1156,6 +1246,7 @@
       if (saved && Array.isArray(saved.courses)) {
         const savedMap = new Map(saved.courses.filter(c => c && c.code).map(c => [c.code, c]));
         state.courses = freshCourses.map(base => sanitizeCourseOverride(base, savedMap.get(base.code)));
+        state.migrated5105302 = Boolean(saved.migrated5105302);
         state.photos = {};
         if (saved.photos && typeof saved.photos === 'object') {
           for (const [tid, src] of Object.entries(saved.photos)) {
@@ -1167,6 +1258,17 @@
       } else {
         state.courses = freshCourses;
         state.photos = {};
+        state.migrated5105302 = true;
+      }
+
+      // One-time migration: update 5105302 from idle -> active if not passed/failed
+      if (!state.migrated5105302) {
+        const target = state.courses.find(c => c.code === '5105302');
+        if (target && target.status === 'idle') {
+          target.status = 'active';
+          if (!target.note) target.note = 'กำลังเรียน';
+        }
+        state.migrated5105302 = true;
       }
 
       for (const k of LEGACY_KEYS) {
@@ -1191,7 +1293,8 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           courses: state.courses,
-          photos: state.photos
+          photos: state.photos,
+          migrated5105302: state.migrated5105302
         }));
       } catch (e) {
         showToast('พื้นที่จัดเก็บเต็ม กรุณาส่งออกไฟล์ JSON');
@@ -1348,6 +1451,113 @@
         return { cls: 'badge-failed', text: 'ไม่ผ่าน / W' };
       }
       return { cls: 'badge-idle', text: 'ยังไม่เรียน' };
+    }
+
+    /* =====================================================================
+       HOLIDAY ALERT & CONFLICT DETECTION HELPERS
+       ===================================================================== */
+    function getTodayMidnight() {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+
+    function parseIsoLocal(iso) {
+      const [y, m, d] = String(iso || '').split('-').map(Number);
+      if (!y || !m || !d) return null;
+      return new Date(y, m - 1, d);
+    }
+
+    function diffDaysFromToday(iso) {
+      const target = parseIsoLocal(iso);
+      if (!target) return null;
+      const msPerDay = 86400000;
+      return Math.round((target.getTime() - getTodayMidnight().getTime()) / msPerDay);
+    }
+
+    function extractIndividualThaiDates(daysStr) {
+      if (!daysStr) return [];
+      const results = new Set();
+      const segments = String(daysStr).split('/');
+      for (const seg of segments) {
+        const trimmed = seg.trim();
+        const match = trimmed.match(/^([0-9,\s]+)\s+([^\d\s]+(?:\s+\d{2})?)$/);
+        if (match) {
+          const dayNums = match[1].split(',').map(s => s.trim()).filter(Boolean);
+          const monthYear = match[2].trim();
+          for (const d of dayNums) {
+            results.add(`${d} ${monthYear}`);
+          }
+        } else if (trimmed) {
+          results.add(trimmed);
+        }
+      }
+      return Array.from(results);
+    }
+
+    function findCourseHolidayConflicts(course) {
+      if (!course || !course.days) return [];
+      const parsedDates = extractIndividualThaiDates(course.days);
+      if (!parsedDates.length) return [];
+      return HOLIDAYS.filter(h => parsedDates.includes(h.date));
+    }
+
+    function buildHolidayAlertBannerHtml() {
+      const upcoming = HOLIDAYS
+        .map(h => ({ ...h, diff: diffDaysFromToday(h.iso) }))
+        .filter(h => h.diff !== null && h.diff >= 0)
+        .sort((a, b) => a.diff - b.diff);
+
+      if (!upcoming.length) return '';
+
+      const next = upcoming[0];
+      const warnIcon = `
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>`;
+      const calIcon = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>`;
+
+      if (next.diff <= 14) {
+        const isUrgent = next.diff <= 2;
+        const whenLabel = next.diff === 0
+          ? `วันนี้ (อาทิตย์ ${next.date}) งดเรียน`
+          : next.diff === 1
+            ? `พรุ่งนี้ (อาทิตย์ ${next.date}) งดเรียน`
+            : `อีก ${next.diff} วัน (อาทิตย์ ${next.date}) งดเรียน`;
+
+        return `
+          <div class="holiday-banner ${isUrgent ? 'urgent' : ''}">
+            <div class="holiday-icon" aria-hidden="true">${warnIcon}</div>
+            <div style="min-width:0;flex:1;">
+              <div class="row-between">
+                <span style="font-size:13px;font-weight:700;color:${isUrgent ? '#FCA5A5' : 'var(--volt-hi)'};">${escapeHTML(whenLabel)}</span>
+                <span class="holiday-pill ${isUrgent ? 'soon' : 'upcoming'}">${next.diff === 0 ? 'วันนี้' : next.diff === 1 ? 'พรุ่งนี้' : `อีก ${next.diff} วัน`}</span>
+              </div>
+              <div style="font-size:12px;color:var(--ink);margin-top:3px;">${escapeHTML(next.reason)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="holiday-banner calm">
+          <div class="holiday-icon" aria-hidden="true">${calIcon}</div>
+          <div style="min-width:0;flex:1;">
+            <div class="row-between">
+              <span style="font-size:12.5px;font-weight:700;color:var(--ink);">วันหยุดถัดไป · อาทิตย์ ${escapeHTML(next.date)}</span>
+              <span class="holiday-pill upcoming">อีก ${next.diff} วัน</span>
+            </div>
+            <div class="hint" style="margin-top:2px;">${escapeHTML(next.reason)}</div>
+          </div>
+        </div>
+      `;
     }
 
     /* =====================================================================
@@ -1625,6 +1835,18 @@
               : `<img class="portrait-single" src="${escapeAttr(svgAvatarDataUrl({ id: 't1', name: c.name }))}" alt="" />`;
 
             const st = statusMeta(c);
+            const conflicts = findCourseHolidayConflicts(c);
+            const conflictHtml = conflicts.length
+              ? `<div class="holiday-conflict-strip">
+                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;margin-top:1px;">
+                     <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                     <line x1="12" y1="9" x2="12" y2="13"/>
+                     <line x1="12" y1="17" x2="12.01" y2="17"/>
+                   </svg>
+                   <span>พบวันตรงวันหยุด: <b>${escapeHTML(conflicts.map(h => `${h.date} (${h.reason})`).join(', '))}</b> — โปรดเช็กกับอาจารย์ผู้สอน</span>
+                 </div>`
+              : '';
+
             return `
               <div class="timeline-item">
                 <span class="timeline-node st-${escapeAttr(c.status)}"></span>
@@ -1652,24 +1874,41 @@
                     </div>
                     <span class="mono" style="font-size:11.5px;color:var(--volt-hi);font-weight:700;">แก้ไข</span>
                   </div>
+                  ${conflictHtml}
                 </div>
               </div>
             `;
           }).join('')}</div>`
         : `<div class="panel hint" style="text-align:center;padding:24px;">ยังไม่มีข้อมูลวัน-เวลาเรียนในภาคเรียน ${escapeHTML(state.scheduleTerm)} — แตะวิชาในหน้าแผนการเรียนเพื่อเพิ่มได้</div>`;
 
-      const holidayRows = HOLIDAYS.map(h => `
-        <div class="row-between" style="padding:8px 0;border-bottom:1px solid var(--hairline);font-size:12.5px;">
-          <span class="mono" style="color:var(--volt-hi);font-weight:600;flex-shrink:0;">${escapeHTML(h.date)}</span>
-          <span style="color:var(--ink-sub);text-align:right;">${escapeHTML(h.reason)}</span>
-        </div>
-      `).join('');
+      const holidayRows = HOLIDAYS.map(h => {
+        const diff = diffDaysFromToday(h.iso);
+        let badge = '';
+        if (diff !== null) {
+          if (diff < 0) badge = '<span class="holiday-pill past">ผ่านแล้ว</span>';
+          else if (diff === 0) badge = '<span class="holiday-pill soon">วันนี้</span>';
+          else if (diff === 1) badge = '<span class="holiday-pill soon">พรุ่งนี้</span>';
+          else if (diff <= 14) badge = `<span class="holiday-pill soon">ใกล้ถึง (${diff} วัน)</span>`;
+          else badge = '<span class="holiday-pill upcoming">กำลังจะถึง</span>';
+        }
+        return `
+          <div class="row-between" style="padding:9px 0;border-bottom:1px solid var(--hairline);font-size:12.5px;align-items:flex-start;">
+            <div style="display:flex;flex-direction:column;gap:4px;flex-shrink:0;">
+              <span class="mono" style="color:var(--volt-hi);font-weight:600;">${escapeHTML(h.date)}</span>
+              ${badge}
+            </div>
+            <span style="color:var(--ink-sub);text-align:right;max-width:65%;">${escapeHTML(h.reason)}</span>
+          </div>
+        `;
+      }).join('');
 
       document.getElementById('view-schedule').innerHTML = `
         <div class="row-between">
           <div class="chip-strip" style="flex:1;">${termTabs}</div>
           <button class="btn btn-volt btn-sm" data-export-png type="button" style="flex-shrink:0;">เซฟ PNG</button>
         </div>
+
+        ${buildHolidayAlertBannerHtml()}
 
         <div class="panel" style="padding:12px 15px;">
           <div class="row-between">

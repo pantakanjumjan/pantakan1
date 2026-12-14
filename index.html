@@ -5,77 +5,73 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#FFFFFF" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" id="meta-status-style" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="EE สป69/16" />
-  <title>เทคโนโลยีไฟฟ้า สป69/16 — มรภ.ธนบุรี</title>
+  <title>เทคโนโลยีไฟฟ้า สป69/16 — แผนการเรียนและตารางสอน</title>
   <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="512x512" />
   <link id="favicon-link" rel="icon" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* ============================================================
-       DESIGN TOKENS: Bespoke Editorial Studio (Tactile & Crisp)
-       Pure typographic hierarchy, warm stone tonal surfaces,
-       1px architectural hairlines, subtle spring motion.
-    ============================================================ */
     :root {
       --bg: #FFFFFF;
       --tone: #F5F4F0;
       --tone-2: #ECEAE3;
       --line: #E7E5DE;
-      --line-strong: #D2CFC5;
-      --ink: #111111;
-      --ink-2: #555555;
-      --ink-3: #8A8A8A;
+      --line-strong: #D2CFC6;
+      --ink: #121316;
+      --ink-2: #525760;
+      --ink-3: #8A909B;
 
-      --hero-bg: #121418;
-      --hero-surface: rgba(255, 255, 255, 0.075);
-      --hero-line: rgba(255, 255, 255, 0.13);
-      --hero-ink: #FFFFFF;
-      --hero-sub: #9DA4B0;
+      --hero-bg: #111318;
+      --hero-ink: #F9FAFB;
+      --hero-sub: #9CA3AF;
+      --hero-line: rgba(255, 255, 255, 0.12);
 
       --brand: #1D4ED8;
-      --brand-soft: #EFF6FF;
-      --brand-ink: #FFFFFF;
+      --brand-soft: rgba(29, 78, 216, 0.09);
       --ok: #059669;
+      --ok-bg: rgba(5, 150, 105, 0.1);
       --wait: #0284C7;
+      --wait-bg: rgba(2, 132, 199, 0.1);
       --warn: #B45309;
+      --warn-bg: rgba(180, 83, 9, 0.1);
       --bad: #DC2626;
-      --bad-bg: #FEF2F2;
-      --bad-line: #FECACA;
+      --bad-bg: rgba(220, 38, 38, 0.09);
 
-      --font: 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
-      --ti: env(safe-area-inset-top, 0px);
-      --bi: env(safe-area-inset-bottom, 0px);
+      --sans: 'Anuphan', -apple-system, BlinkMacSystemFont, 'Sarabun', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --top-inset: env(safe-area-inset-top, 0px);
+      --bot-inset: env(safe-area-inset-bottom, 0px);
     }
 
-    [data-theme="dark"] {
-      --bg: #0C0D10;
-      --tone: #15171C;
-      --tone-2: #1E2129;
-      --line: #22252E;
-      --line-strong: #323643;
-      --ink: #F4F5F7;
+    html[data-theme="dark"] {
+      --bg: #0D0E11;
+      --tone: #16181D;
+      --tone-2: #20232B;
+      --line: #23262F;
+      --line-strong: #343946;
+      --ink: #F3F4F6;
       --ink-2: #9CA3AF;
       --ink-3: #6B7280;
 
-      --hero-bg: #161920;
-      --hero-surface: rgba(255, 255, 255, 0.055);
+      --hero-bg: #171A21;
+      --hero-ink: #F9FAFB;
+      --hero-sub: #9CA3AF;
       --hero-line: rgba(255, 255, 255, 0.1);
-      --hero-ink: #FFFFFF;
-      --hero-sub: #94A0B2;
 
-      --brand: #3B82F6;
-      --brand-soft: rgba(59, 130, 246, 0.14);
-      --brand-ink: #FFFFFF;
+      --brand: #60A5FA;
+      --brand-soft: rgba(96, 165, 250, 0.14);
       --ok: #34D399;
+      --ok-bg: rgba(52, 211, 153, 0.14);
       --wait: #38BDF8;
+      --wait-bg: rgba(56, 189, 248, 0.14);
       --warn: #FBBF24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
       --bad: #F87171;
-      --bad-bg: rgba(248, 113, 113, 0.11);
-      --bad-line: rgba(248, 113, 113, 0.25);
+      --bad-bg: rgba(248, 113, 113, 0.14);
     }
 
     *, *::before, *::after {
@@ -88,81 +84,91 @@
       padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font: 400 15px/1.55 var(--font);
-      font-variant-numeric: tabular-nums;
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
     body {
-      padding-bottom: calc(84px + var(--bi));
+      padding-bottom: calc(84px + var(--bot-inset));
     }
 
-    button, input { font-family: inherit; }
+    button, input, select { font-family: inherit; }
     .hidden { display: none !important; }
+    .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
     .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
     .row { display: flex; align-items: center; gap: 10px; }
-    .between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
-    /* Motion */
-    @keyframes viewIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      padding-top: var(--top-inset);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
-    @keyframes sheetUp {
-      from { opacity: 0; transform: translateY(28px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.94); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    @keyframes livePulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
-    }
-
-    .view-anim { animation: viewIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
-
-    /* Main Container */
-    .shell {
-      max-width: 580px;
+    .topbar-in {
+      max-width: 560px;
       margin: 0 auto;
-      padding: calc(14px + var(--ti)) 20px 28px;
-    }
-
-    /* Minimal Top Meta Strip */
-    .top-meta {
+      height: 52px;
+      padding: 0 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 14px;
+      gap: 12px;
     }
-    .top-kicker {
+    .brand-mark {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+    .brand-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand-cohort {
       font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-2);
-      letter-spacing: 0.01em;
+      font-weight: 700;
+      color: var(--brand);
     }
-    .theme-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 30px;
-      padding: 0 10px;
-      border-radius: 8px;
-      border: 0;
+    .theme-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
       background: var(--tone);
-      color: var(--ink-2);
-      font-size: 12px;
-      font-weight: 600;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
       cursor: pointer;
-      transition: background 0.14s, color 0.14s;
+      flex-shrink: 0;
+      transition: transform 0.12s ease;
     }
-    .theme-toggle:active { background: var(--tone-2); color: var(--ink); }
+    .theme-btn:active { transform: scale(0.94); }
 
-    /* Editorial Page Heading */
+    /* Main Container */
+    .shell {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 20px 18px 28px;
+    }
+    .view-anim {
+      animation: fadeUp 0.18s ease-out;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Page Headings */
     .page-head {
       display: flex;
       align-items: flex-end;
@@ -172,23 +178,23 @@
     }
     .page-title {
       margin: 0;
-      font-size: 27px;
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
     }
     .page-sub {
-      font-size: 13px;
-      color: var(--ink-2);
+      font-size: 12.5px;
+      color: var(--ink-3);
       margin-top: 3px;
     }
 
-    /* Section Header */
     .sec-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      margin: 26px 0 10px;
+      gap: 10px;
+      margin: 26px 0 8px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--line);
     }
@@ -197,6 +203,7 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--ink-2);
+      letter-spacing: -0.01em;
     }
     .sec-meta {
       font-size: 12px;
@@ -204,39 +211,51 @@
       font-weight: 500;
     }
 
-    /* ============================================================
-       HERO CLASS PASS (Architectural Matte Ticket + Holiday/Free State)
-    ============================================================ */
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .btn-sm {
+      height: 32px;
+      padding: 0 11px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    /* Hero Class Pass */
     .hero-pass {
-      position: relative;
       background: var(--hero-bg);
       color: var(--hero-ink);
       border-radius: 18px;
-      padding: 20px;
-      overflow: hidden;
-      box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.35);
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-      background-size: 26px 26px;
-      transition: transform 0.18s ease;
+      padding: 18px 18px 16px;
+      border: 1px solid var(--hero-line);
     }
-    .hero-pass.is-hol-card {
-      background: var(--bad-bg);
-      color: var(--ink);
-      border: 1px solid var(--bad-line);
-      box-shadow: none;
-      background-image: none;
-    }
-    .hero-pass.is-free-card {
+    .hero-pass.is-hol {
       background: var(--tone);
       color: var(--ink);
       border: 1px solid var(--line);
-      box-shadow: none;
-      background-image: none;
     }
-
-    .hero-eyebrow {
+    .hero-kicker {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -245,6 +264,8 @@
       font-weight: 600;
       color: var(--hero-sub);
     }
+    .hero-pass.is-hol .hero-kicker { color: var(--ink-2); }
+
     .live-dot {
       display: inline-block;
       width: 7px;
@@ -252,98 +273,107 @@
       border-radius: 50%;
       background: #34D399;
       margin-right: 6px;
-      vertical-align: middle;
-      animation: livePulse 1.8s ease-in-out infinite;
+      vertical-align: 1px;
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulseLive 1.8s infinite;
     }
-    .hero-live-text { color: #93C5FD; font-weight: 700; }
-    .hero-live-text.is-now { color: #34D399; }
+    @keyframes pulseLive {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
 
     .hero-title {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 700;
-      line-height: 1.25;
-      margin: 11px 0 4px;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.025em;
+      line-height: 1.28;
+      margin-top: 8px;
       cursor: pointer;
     }
     .hero-meta {
       font-size: 13px;
       color: var(--hero-sub);
+      margin-top: 5px;
     }
+    .hero-pass.is-hol .hero-meta { color: var(--ink-2); }
 
-    /* Block Course Weekly Session Segmented Bar */
-    .session-segs {
-      display: flex;
-      gap: 4px;
+    .hero-bar-wrap {
       margin-top: 14px;
     }
-    .session-seg {
-      flex: 1;
-      height: 3px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.16);
-    }
-    .session-seg.done { background: rgba(255, 255, 255, 0.55); }
-    .session-seg.cur { background: #34D399; }
-
-    /* Live Class Time Progress Bar */
-    .time-box {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--hero-surface);
-      cursor: pointer;
-    }
-    .time-bar {
-      position: relative;
-      height: 5px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.16);
-      margin: 9px 0 7px;
-      overflow: hidden;
-    }
-    .time-lunch {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      background: rgba(255, 255, 255, 0.28);
-    }
-    .time-fill {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      background: #3B82F6;
-      border-radius: 99px;
-      transition: width 0.35s ease;
-    }
-    .time-fill.is-now { background: #34D399; }
-    .time-ticks {
+    .hero-bar-labels {
       display: flex;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--hero-sub);
+      margin-bottom: 6px;
     }
+    .hero-track {
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .hero-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: #3B82F6;
+      transition: width 0.3s ease;
+    }
+
+    .week-segs {
+      display: flex;
+      gap: 4px;
+      margin-top: 12px;
+    }
+    .week-seg {
+      flex: 1;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+    .week-seg.is-done { background: rgba(255, 255, 255, 0.55); }
+    .week-seg.is-cur { background: #3B82F6; }
 
     .hero-faculty {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
       margin-top: 15px;
       padding-top: 13px;
       border-top: 1px solid var(--hero-line);
     }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .hero-att-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .hero-att-btn.is-present { background: rgba(52, 211, 153, 0.2); border-color: rgba(52, 211, 153, 0.5); color: #6EE7B7; }
+    .hero-att-btn.is-absent { background: rgba(248, 113, 113, 0.2); border-color: rgba(248, 113, 113, 0.5); color: #FCA5A5; }
+    .hero-att-btn.is-line { background: rgba(6, 199, 85, 0.16); border-color: rgba(6, 199, 85, 0.42); color: #86EFAC; }
+    .hero-att-btn.is-dark-line { background: var(--bg); border-color: var(--line-strong); color: var(--ink); }
 
-    /* ============================================================
-       6-SUNDAY INTERACTIVE CALENDAR STRIP
-    ============================================================ */
+    /* 6-Sunday Interactive Strip */
     .sun-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 16px;
-      margin-bottom: 8px;
+      margin: 18px 0 8px;
       font-size: 12px;
       color: var(--ink-3);
       font-weight: 600;
@@ -354,250 +384,182 @@
       color: var(--brand);
       font-size: 12px;
       font-weight: 700;
-      padding: 2px 0;
       cursor: pointer;
+      padding: 0;
     }
     .sun-strip {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(6, 1fr);
       gap: 6px;
     }
     .sun-cell {
-      position: relative;
-      background: var(--tone);
-      border: 1.5px solid transparent;
-      border-radius: 12px;
-      padding: 10px 4px 8px;
-      text-align: center;
+      border: 1px solid var(--line);
+      background: var(--bg);
       color: var(--ink);
+      border-radius: 12px;
+      padding: 9px 4px 8px;
+      text-align: center;
       cursor: pointer;
-      transition: background 0.14s, border-color 0.14s, transform 0.12s;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
     }
     .sun-cell:active { transform: scale(0.95); }
-    .sun-cell.is-hol { background: var(--bad-bg); color: var(--bad); }
     .sun-cell.is-selected {
       background: var(--ink);
-      color: var(--bg);
       border-color: var(--ink);
-    }
-    .sun-cell.is-selected.is-hol {
-      background: var(--bad);
-      color: #FFFFFF;
-      border-color: var(--bad);
+      color: var(--bg);
     }
     .sun-cell.is-today:not(.is-selected) {
       border-color: var(--brand);
+      background: var(--brand-soft);
     }
-    .sun-num { font-size: 16px; font-weight: 700; line-height: 1.1; }
-    .sun-mon { font-size: 11px; opacity: 0.72; margin-top: 2px; }
+    .sun-num { font-size: 15px; font-weight: 700; line-height: 1.1; }
+    .sun-mon { font-size: 10.5px; color: var(--ink-3); margin-top: 2px; }
+    .sun-cell.is-selected .sun-mon { color: color-mix(in srgb, var(--bg) 72%, transparent); }
     .sun-mark {
-      width: 4px;
-      height: 4px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       margin: 6px auto 0;
       background: transparent;
     }
     .sun-cell.has-class .sun-mark { background: var(--brand); }
-    .sun-cell.is-selected .sun-mark { background: currentColor; opacity: 0.9; }
     .sun-cell.is-hol .sun-mark { background: var(--bad); }
-    .sun-cell.is-selected.is-hol .sun-mark { background: #FFFFFF; }
+    .sun-cell.is-selected.has-class .sun-mark { background: #60A5FA; }
+    .sun-cell.is-selected.is-hol .sun-mark { background: #F87171; }
 
-    /* ============================================================
-       TRANSCRIPT SUMMARY LEDGER + 7-TERM MINI PROGRESS
-    ============================================================ */
+    /* Transcript Summary Ledger */
     .ledger-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
       margin-top: 22px;
-      padding: 14px 0;
+      padding-top: 18px;
       border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
     }
-    .ledger-col { padding: 0 12px; }
-    .ledger-col:first-child { padding-left: 0; }
-    .ledger-col:last-child { padding-right: 0; }
-    .ledger-col + .ledger-col { border-left: 1px solid var(--line); }
-    .ledger-lbl { font-size: 11.5px; color: var(--ink-3); font-weight: 500; }
-    .ledger-val { font-size: 22px; font-weight: 800; line-height: 1.2; margin-top: 2px; }
-    .ledger-sub { font-size: 11px; color: var(--ink-2); margin-top: 2px; }
+    .ledger-col { min-width: 0; }
+    .ledger-lbl { font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
+    .ledger-val { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; margin-top: 3px; }
+    .ledger-sub { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
 
     .credit-meter {
       display: flex;
-      gap: 2px;
-      height: 4px;
-      margin-top: 12px;
-      background: var(--tone);
+      height: 6px;
       border-radius: 99px;
+      background: var(--tone-2);
       overflow: hidden;
+      margin-top: 14px;
     }
     .cm-tr { background: var(--ok); }
     .cm-pa { background: var(--brand); }
 
-    /* Interactive 7-Term Progress Strip */
     .term-mini-grid {
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 6px;
-      margin-top: 14px;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-top: 12px;
     }
-    .tm-btn {
-      border: 0;
-      background: none;
+    .tmini {
+      border: 1px solid var(--line);
+      background: var(--tone);
+      border-radius: 8px;
       padding: 6px 2px;
       text-align: center;
       cursor: pointer;
-      border-radius: 8px;
-      transition: background 0.14s;
     }
-    .tm-btn:active { background: var(--tone); }
-    .tm-bar {
-      height: 5px;
-      border-radius: 99px;
-      background: var(--tone-2);
-      overflow: hidden;
-      margin-bottom: 5px;
-    }
-    .tm-fill {
-      height: 100%;
-      background: var(--ok);
-      border-radius: 99px;
-    }
-    .tm-fill.has-act { background: var(--brand); }
-    .tm-lbl {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--ink-3);
-    }
+    .tmini:active { transform: scale(0.95); }
+    .tmini-lbl { font-size: 10px; font-weight: 700; color: var(--ink-2); }
+    .tmini-bar { height: 3px; border-radius: 99px; background: var(--line-strong); margin: 5px 5px 0; overflow: hidden; }
+    .tmini-fill { height: 100%; background: var(--brand); }
 
-    /* ============================================================
-       TYPOGRAPHIC FLAT LISTS (Zero Box Clutter)
-    ============================================================ */
+    /* Avatars */
+    .av-btn {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 10px;
+      display: inline-block;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .av {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      background: var(--tone-2);
+      border: 1px solid var(--line);
+    }
+    .av-sm { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.35); }
+    .av-lg { width: 52px; height: 52px; border-radius: 12px; }
+    .av-tri { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--bg); }
+    .av-stack { display: flex; align-items: center; }
+    .av-stack .av-btn + .av-btn { margin-left: -10px; }
+
+    /* Flat Lists */
     .flat-list { display: flex; flex-direction: column; }
     .flat-row {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 12px;
       padding: 13px 0;
       border-bottom: 1px solid var(--line);
       cursor: pointer;
-      transition: opacity 0.14s;
     }
-    .flat-row:active { opacity: 0.62; }
+    .flat-row:active { opacity: 0.72; }
 
-    .st-txt {
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    /* Status Colors */
+    .st-txt { font-size: 12px; font-weight: 700; white-space: nowrap; }
     .st-ok { color: var(--ok); }
     .st-wait { color: var(--wait); }
-    .st-warn { color: var(--brand); }
+    .st-act { color: var(--brand); }
     .st-bad { color: var(--bad); }
-    .st-dim { color: var(--ink-3); font-weight: 500; }
+    .st-idle { color: var(--ink-3); }
 
-    .grade-big {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--ok);
-      min-width: 34px;
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    /* Portraits */
-    .av-btn {
-      padding: 0;
-      border: 0;
-      background: none;
-      cursor: pointer;
-      flex-shrink: 0;
-      border-radius: 50%;
-      transition: transform 0.14s;
-    }
-    .av-btn:active { transform: scale(0.93); }
-    .av {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: top center;
-      background: var(--tone);
-      display: block;
-    }
-    .av-lg { width: 54px; height: 54px; border-radius: 12px; }
-    .av-pair { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--hero-bg); }
-    .av-stack { display: flex; align-items: center; }
-    .av-stack .av-btn + .av-btn { margin-left: -10px; }
-
-    /* ============================================================
-       UNDERLINE TABS
-    ============================================================ */
-    .tab-strip {
+    /* Underline Tabs (Terms & Filters) */
+    .tab-rail {
       display: flex;
-      gap: 18px;
+      gap: 16px;
       overflow-x: auto;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       scrollbar-width: none;
     }
-    .tab-strip::-webkit-scrollbar { display: none; }
-    .utab {
-      position: relative;
-      padding: 8px 0 11px;
+    .tab-rail::-webkit-scrollbar { display: none; }
+    .rail-btn {
       border: 0;
       background: none;
       color: var(--ink-3);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
+      padding: 8px 2px 10px;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
       white-space: nowrap;
       cursor: pointer;
-      transition: color 0.14s;
     }
-    .utab.active { color: var(--ink); }
-    .utab.active::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      height: 2px;
-      background: var(--ink);
+    .rail-btn.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
     }
 
-    /* ============================================================
-       SCHEDULE AGENDA BLOCKS (Architectural Time Rail)
-    ============================================================ */
-    .hol-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px 14px;
-      margin-bottom: 18px;
-      background: var(--bad-bg);
-      border-left: 3px solid var(--bad);
-      border-radius: 0 10px 10px 0;
-      font-size: 13px;
-    }
-
+    /* Timetable Agenda Rail */
     .agenda-item {
       display: grid;
-      grid-template-columns: 52px minmax(0, 1fr);
-      gap: 12px;
-      padding: 18px 0;
+      grid-template-columns: 50px minmax(0, 1fr);
+      gap: 14px;
+      padding: 16px 0;
       border-bottom: 1px solid var(--line);
     }
-    .agenda-item:first-of-type { padding-top: 6px; }
     .agenda-rail {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      padding-top: 2px;
       font-size: 12px;
       font-weight: 700;
       color: var(--ink);
-      line-height: 1.25;
     }
     .agenda-rail-end {
       font-size: 11px;
@@ -608,86 +570,161 @@
     .agenda-rail-line {
       width: 2px;
       flex: 1;
-      min-height: 22px;
-      background: var(--line);
-      margin: 8px 0 0 4px;
+      min-height: 28px;
+      margin: 8px 0 2px 6px;
       border-radius: 99px;
+      background: var(--line-strong);
     }
-    .agenda-item.is-active .agenda-rail-line { background: var(--brand); }
     .agenda-item.is-passed .agenda-rail-line { background: var(--ok); }
     .agenda-item.is-wait .agenda-rail-line { background: var(--wait); }
+    .agenda-item.is-active .agenda-rail-line { background: var(--brand); }
 
+    /* Attendance Date Chips */
     .date-stamps {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 12px;
+      margin-top: 11px;
     }
-    .stamp {
-      padding: 4px 9px;
-      border-radius: 6px;
+    .stamp-btn {
+      border: 1px solid var(--line);
       background: var(--tone);
-      font-size: 12px;
+      color: var(--ink-2);
+      height: 27px;
+      padding: 0 9px;
+      border-radius: 7px;
+      font-size: 11.5px;
       font-weight: 600;
-      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.1s ease;
     }
-    .stamp.past { color: var(--ink-3); text-decoration: line-through; opacity: 0.62; }
-    .stamp.today { background: var(--brand); color: var(--brand-ink); }
-    .stamp.hol { background: var(--bad-bg); color: var(--bad); }
+    .stamp-btn:active { transform: scale(0.94); }
+    .stamp-btn.past { color: var(--ink-3); }
+    .stamp-btn.today { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+    .stamp-btn.is-present { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .stamp-btn.is-absent { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
 
-    /* Search & Compact Filter Bar */
-    .search-bar {
+    .att-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 9px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+    .att-note.is-warn { color: var(--warn); font-weight: 600; }
+    .att-note.is-danger { color: var(--bad); font-weight: 700; }
+
+    /* Plan View & GPAX Simulator */
+    .search-input {
       width: 100%;
-      padding: 11px 14px;
+      height: 40px;
+      padding: 0 13px;
       border-radius: 10px;
-      border: 0;
+      border: 1px solid var(--line-strong);
       background: var(--tone);
       color: var(--ink);
-      font-size: 14.5px;
+      font-size: 14px;
       outline: none;
       margin-bottom: 10px;
     }
-    .search-bar:focus { box-shadow: inset 0 0 0 1.5px var(--ink); }
+    .search-input:focus { border-color: var(--ink); background: var(--bg); }
 
-    .filter-row {
+    .filter-pills {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 8px;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
       scrollbar-width: none;
     }
-    .filter-row::-webkit-scrollbar { display: none; }
-    .ftag {
-      padding: 6px 11px;
-      border-radius: 7px;
-      border: 0;
-      background: var(--tone);
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .fpill {
+      border: 1px solid var(--line);
+      background: var(--bg);
       color: var(--ink-2);
-      font-size: 12.5px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 8px;
+      font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      transition: background 0.14s, color 0.14s;
     }
-    .ftag.active { background: var(--ink); color: var(--bg); }
+    .fpill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
 
-    /* ============================================================
-       FACULTY CLEAN PORTRAIT DIRECTORY (Zero Face Overlays)
-    ============================================================ */
+    .plan-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .grade-big {
+      font-size: 18px;
+      font-weight: 700;
+      min-width: 34px;
+      text-align: right;
+    }
+
+    .sim-bar {
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      border-radius: 14px;
+      padding: 14px 15px;
+      margin-bottom: 14px;
+      border: 1px solid var(--hero-line);
+    }
+    .sim-grade-strip {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .sim-gbtn {
+      border: 1px solid var(--line-strong);
+      background: var(--tone);
+      color: var(--ink-2);
+      height: 28px;
+      min-width: 34px;
+      padding: 0 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sim-gbtn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
+    }
+
+    /* Faculty 2-Col Gallery */
     .fac-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px 12px;
+      gap: 14px 12px;
     }
-    .fac-item { cursor: pointer; transition: opacity 0.14s; }
-    .fac-item:active { opacity: 0.75; }
+    .fac-card {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
     .fac-photo {
       width: 100%;
-      aspect-ratio: 4 / 4.2;
-      border-radius: 12px;
+      aspect-ratio: 4 / 5;
+      border-radius: 14px;
       object-fit: cover;
       object-position: top center;
       background: var(--tone);
+      border: 1px solid var(--line);
       display: block;
     }
     .fac-name {
@@ -696,56 +733,34 @@
       line-height: 1.3;
       margin-top: 8px;
     }
-    .fac-sub {
-      font-size: 12px;
+    .fac-role {
+      font-size: 11.5px;
       color: var(--ink-3);
       margin-top: 2px;
     }
+    .fac-role.is-advisor { color: var(--brand); font-weight: 600; }
 
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 40px;
-      padding: 0 15px;
-      border-radius: 9px;
-      border: 0;
-      background: var(--tone);
-      color: var(--ink);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.14s, opacity 0.14s;
-    }
-    .btn:active { background: var(--tone-2); }
-    .btn-primary { background: var(--ink); color: var(--bg); }
-    .btn-primary:active { opacity: 0.85; }
-    .btn-sm { height: 34px; padding: 0 12px; font-size: 12.5px; }
-
-    /* ============================================================
-       GROUNDED NATIVE TAB BAR
-    ============================================================ */
+    /* Bottom Navigation */
     .tabbar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 40;
-      background: var(--bg);
+      z-index: 30;
+      padding-bottom: var(--bot-inset);
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--line);
-      padding-bottom: var(--bi);
     }
-    .tabbar-inner {
-      max-width: 580px;
+    .tabbar-in {
+      max-width: 560px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       height: 58px;
     }
     .tbtn {
-      position: relative;
       border: 0;
       background: none;
       color: var(--ink-3);
@@ -757,113 +772,112 @@
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
-      transition: color 0.14s;
+      padding: 4px 0;
     }
     .tbtn.active { color: var(--ink); }
-    .tbtn.active::before {
-      content: "";
-      position: absolute;
-      top: -1px;
-      width: 28px;
-      height: 2px;
-      background: var(--ink);
-    }
 
-    /* ============================================================
-       MODAL SHEET & FULL PHOTO LIGHTBOX
-    ============================================================ */
+    /* Modal Sheet & Lightbox */
     .backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
       background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
     }
-    .backdrop.is-center { align-items: center; padding: 20px; }
-
+    .backdrop.is-center {
+      align-items: center;
+      padding: 20px;
+    }
     .sheet {
       width: 100%;
-      max-width: 580px;
+      max-width: 560px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--bg);
-      border-radius: 20px 20px 0 0;
-      padding: 12px 20px calc(28px + var(--bi));
-      animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+      border-radius: 22px 22px 0 0;
+      padding: 12px 20px calc(28px + var(--bot-inset));
+      animation: slideUp 0.2s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
     }
     .sheet-handle {
-      width: 36px;
+      width: 38px;
       height: 4px;
       border-radius: 99px;
       background: var(--line-strong);
       margin: 0 auto 14px;
     }
-
     .lightbox {
       width: 100%;
       max-width: 390px;
       background: var(--bg);
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
-      animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+      border: 1px solid var(--line);
+      animation: fadeUp 0.16s ease-out;
     }
-    .lightbox-img {
+    .lightbox img {
       width: 100%;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 4 / 5;
       object-fit: cover;
       object-position: top center;
       display: block;
       background: var(--tone);
     }
-    .lightbox-body { padding: 16px 18px 18px; }
 
-    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .opt {
-      height: 38px;
-      border-radius: 8px;
-      border: 0;
-      background: var(--tone);
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .opt.active { background: var(--ink); color: var(--bg); }
-
-    .field { margin-top: 14px; }
+    .field { margin-top: 15px; }
     .field label {
       display: block;
       font-size: 12px;
       font-weight: 600;
       color: var(--ink-2);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
-    .field input {
+    .finput {
       width: 100%;
       height: 42px;
-      padding: 0 12px;
-      border-radius: 9px;
+      padding: 0 13px;
+      border-radius: 10px;
       border: 1px solid var(--line-strong);
-      background: var(--bg);
+      background: var(--tone);
       color: var(--ink);
       font-size: 14px;
       outline: none;
     }
-    .field input:focus { border-color: var(--ink); }
+    .finput:focus { border-color: var(--ink); background: var(--bg); }
+    .g2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .opt {
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .opt.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
 
     /* Toast */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(74px + var(--bi));
+      bottom: calc(74px + var(--bot-inset));
       transform: translateX(-50%);
-      z-index: 70;
+      z-index: 80;
       max-width: 90vw;
-      padding: 9px 16px;
-      border-radius: 8px;
+      padding: 10px 16px;
+      border-radius: 11px;
       background: var(--ink);
       color: var(--bg);
       font-size: 13px;
@@ -871,39 +885,211 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
 
+    /* Grade Due Countdown, Tasks Checklist, LINE & Target GPAX */
+    .due-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--wait);
+      font-weight: 600;
+    }
+    .due-line.is-over { color: var(--warn); }
+    .reg-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      color: var(--brand);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--brand-soft);
+    }
+    .reg-link:active { opacity: 0.7; }
+
+    .risk-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--bad-bg);
+      border-left: 3px solid var(--bad);
+      font-size: 12.5px;
+      color: var(--bad);
+      font-weight: 600;
+    }
+
+    .task-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 7px;
+      margin: 10px 0 6px;
+    }
+    .task-form-top {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 108px;
+      gap: 7px;
+    }
+    .task-input, .task-select {
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13.5px;
+      outline: none;
+      width: 100%;
+    }
+    .task-input:focus, .task-select:focus { border-color: var(--ink); }
+
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .task-chk {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      border-radius: 6px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--bg);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      cursor: pointer;
+      padding: 0;
+    }
+    .task-chk.done { background: var(--ok); border-color: var(--ok); }
+    .task-txt { font-size: 14px; font-weight: 500; line-height: 1.35; }
+    .task-txt.done { color: var(--ink-3); text-decoration: line-through; }
+    .task-meta { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+    .task-del {
+      border: 0;
+      background: none;
+      color: var(--ink-3);
+      font-size: 17px;
+      line-height: 1;
+      padding: 2px 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .task-del:active { color: var(--bad); }
+
+    .sec-act-btn {
+      border: 0;
+      background: var(--brand-soft);
+      color: var(--brand);
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sec-act-btn.is-muted { background: var(--tone); color: var(--ink-2); }
+    .sec-act-btn:active { opacity: 0.7; }
+
+    .sim-target {
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hero-line);
+    }
+    .sim-trow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sim-tbtns { display: flex; gap: 5px; }
+    .sim-tbtn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--hero-sub);
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sim-tbtn.active { background: #3B82F6; border-color: #3B82F6; color: #FFFFFF; }
+
     details summary { list-style: none; cursor: pointer; }
     details summary::-webkit-details-marker { display: none; }
   </style>
 </head>
 <body>
-  <main class="shell">
-    <header class="top-meta">
-      <div class="top-kicker ellipsis">เทคโนโลยีไฟฟ้า สป69/16 · มรภ.ธนบุรี (สมุทรปราการ)</div>
-      <button id="theme-btn" class="theme-toggle" data-toggle-theme type="button" aria-label="สลับโหมดสี"></button>
-    </header>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand-mark">
+        <span class="brand-name ellipsis">เทคโนโลยีไฟฟ้า</span>
+        <span class="brand-cohort num">สป69/16</span>
+      </div>
+      <button class="theme-btn" data-toggle-theme type="button" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสี">
+        <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+    </div>
+  </header>
 
-    <section id="view-overview" data-view="overview"></section>
-    <section id="view-schedule" class="hidden" data-view="schedule"></section>
-    <section id="view-plan" class="hidden" data-view="plan"></section>
-    <section id="view-teachers" class="hidden" data-view="teachers"></section>
+  <main class="shell">
+    <section id="view-overview" class="view-anim" data-view="overview"></section>
+    <section id="view-schedule" class="view-anim hidden" data-view="schedule"></section>
+    <section id="view-plan" class="view-anim hidden" data-view="plan"></section>
+    <section id="view-teachers" class="view-anim hidden" data-view="teachers"></section>
   </main>
 
   <nav class="tabbar" aria-label="เมนูหลัก">
-    <div class="tabbar-inner">
+    <div class="tabbar-in">
       <button class="tbtn active" data-tab="overview" type="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2.5" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
         <span>วันนี้</span>
       </button>
       <button class="tbtn" data-tab="schedule" type="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <polyline points="12 7 12 12 15.5 14" />
+        </svg>
         <span>ตารางเรียน</span>
       </button>
       <button class="tbtn" data-tab="plan" type="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
         <span>แผน 7 เทอม</span>
       </button>
       <button class="tbtn" data-tab="teachers" type="button">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
         <span>อาจารย์</span>
       </button>
     </div>
@@ -911,85 +1097,143 @@
 
   <div id="modal-backdrop" class="backdrop hidden" role="dialog" aria-modal="true"></div>
   <div id="toast" class="toast hidden" role="status"></div>
+
   <input id="photo-file-input" type="file" accept="image/*" class="hidden" />
   <input id="backup-file-input" type="file" accept="application/json,.json" class="hidden" />
 
   <script>
-    'use strict';
-
-    // Exact storage keys preserved so existing grades, custom schedules, and uploaded photos remain intact
     const STORAGE_KEY = 'dru_ee69_g16_v1';
     const THEME_KEY = 'dru_ee69_theme_v3';
+    const REG_URL = 'https://reg.dru.ac.th/regis/CourseRegis';
     const LEGACY_KEYS = ['dru_ee69_g16_state_v3', 'dru_ee69_g16_state_v2', 'dru_ee69_g16_state_v1', 'ee_sp69_16_state'];
-    const GRADE_POINTS = { A: 4, 'B+': 3.5, B: 3, 'C+': 2.5, C: 2, 'D+': 1.5, D: 1, F: 0 };
-    const VALID_ST = new Set(['idle', 'active', 'passed', 'failed']);
+
+    const GRADES = ['A', 'B+', 'B', 'C+', 'C', 'D+', 'D', 'F'];
+    const GRADE_PTS = { 'A': 4.0, 'B+': 3.5, 'B': 3.0, 'C+': 2.5, 'C': 2.0, 'D+': 1.5, 'D': 1.0, 'F': 0.0 };
     const TERMS = ['1/2569', '2/2569', '3/2569', '1/2570', '2/2570', '3/2570', '1/2571'];
-    const TH_MONTHS = { 'ม.ค.':0,'ก.พ.':1,'มี.ค.':2,'เม.ย.':3,'พ.ค.':4,'มิ.ย.':5,'ก.ค.':6,'ส.ค.':7,'ก.ย.':8,'ต.ค.':9,'พ.ย.':10,'ธ.ค.':11 };
-    const TH_MON = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
-    const TH_MON_FULL = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
-    const TH_DAY = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+
+    const TH_DAY = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+    const TH_MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const TH_MON_FULL = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+    const MON_MAP = {
+      'ม.ค.': 0, 'ก.พ.': 1, 'มี.ค.': 2, 'เม.ย.': 3, 'พ.ค.': 4, 'มิ.ย.': 5,
+      'ก.ค.': 6, 'ส.ค.': 7, 'ก.ย.': 8, 'ต.ค.': 9, 'พ.ย.': 10, 'ธ.ค.': 11
+    };
 
     const FACULTY = [
-      'อ.ชาญฉจิต วรรณนุรักษ์', 'ผศ. ว่าที่ร้อยตรี ดร.ธเนศ เกตุทอง', 'อ.เพ็ญพิสุทธิ์ ศิริ',
-      'อ. ดร.น้ำอ้อย สุขเสนา', 'ผศ.ธวัชชัย สอนสนาม', 'ผศ.สถาพร จำรัสเลิศลักษณ์',
-      'อ.วรรณพร จิตรสังวรณ์', 'อ.พิชามญช์ บุญช่วย', 'อ.ประยุทธ นิสภกุล', 'อ.วงจันทร์ นุ่นคง'
-    ].map((name, i) => ({ id: `t${i + 1}`, name }));
+      { id: 't1', name: 'อ.ชาญฉจิต วรรณนุรักษ์', role: 'อาจารย์ที่ปรึกษา · รุ่น สป69/16', advisor: true },
+      { id: 't2', name: 'ผศ. ว่าที่ร้อยตรี ดร.ธเนศ เกตุทอง', role: 'อาจารย์ผู้สอน' },
+      { id: 't3', name: 'อ.เพ็ญพิสุทธิ์ ศิริ', role: 'อาจารย์ผู้สอน' },
+      { id: 't4', name: 'อ. ดร.น้ำอ้อย สุขเสนา', role: 'อาจารย์ผู้สอน' },
+      { id: 't5', name: 'ผศ.ธวัชชัย สอนสนาม', role: 'อาจารย์ผู้สอน' },
+      { id: 't11', name: 'อ.กฤชทร เจริญศุภโชคกุล', role: 'อาจารย์ผู้สอน' },
+      { id: 't6', name: 'ผศ.สถาพร จำรัสเลิศลักษณ์', role: 'อาจารย์ผู้สอน' },
+      { id: 't7', name: 'อ.วรรณพร จิตรสังวรณ์', role: 'อาจารย์ผู้สอน' },
+      { id: 't8', name: 'อ.พิชามญช์ บุญช่วย', role: 'อาจารย์ผู้สอน' },
+      { id: 't9', name: 'อ.ประยุทธ นิสภกุล', role: 'อาจารย์ผู้สอน' },
+      { id: 't10', name: 'อ.วงจันทร์ นุ่นคง', role: 'อาจารย์ผู้สอน' }
+    ];
 
     const TRANSFERRED = [
-      ['0661001','ทักษะภาษาไทยเพื่อการสื่อสาร',3], ['0662002','สุนทรียภาพกับชีวิต',3], ['0664001','การสร้างเสริมสุขภาพและพลานามัย',3],
-      ['5101101','คณิตศาสตร์วิศวกรรม 1',3], ['5101102','ฟิสิกส์วิศวกรรม 1',3], ['5101103','ปฏิบัติการฟิสิกส์วิศวกรรม 1',1],
-      ['5101104','การเขียนแบบวิศวกรรม',3], ['5104101','พื้นฐานวิศวกรรมไฟฟ้าและอิเล็กทรอนิกส์',3], ['5104201','วงจรไฟฟ้ากระแสตรง',3],
-      ['5104202','ปฏิบัติการวงจรไฟฟ้ากระแสตรง',1], ['5104203','วงจรไฟฟ้ากระแสสลับ',3], ['5104204','ปฏิบัติการวงจรไฟฟ้ากระแสสลับ',1],
-      ['5104205','อิเล็กทรอนิกส์พื้นฐาน',3], ['5104206','ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน',1], ['5104207','ดิจิทัลและลอจิก',3],
-      ['5104208','ปฏิบัติการดิจิทัลและลอจิก',1], ['5104212','เครื่องกลไฟฟ้ากระแสตรงและกระแสสลับ',6], ['5105301','การวิเคราะห์วงจรไฟฟ้า',10]
-    ].map(([code, name, cr]) => ({ code, name, cr }));
+      { code: '0661001', name: 'ทักษะภาษาไทยเพื่อการสื่อสาร', cr: 3 },
+      { code: '0662002', name: 'สุนทรียภาพกับชีวิต', cr: 3 },
+      { code: '0664001', name: 'การสร้างเสริมสุขภาพและพลานามัย', cr: 3 },
+      { code: '5101101', name: 'คณิตศาสตร์วิศวกรรม 1', cr: 3 },
+      { code: '5101102', name: 'ฟิสิกส์วิศวกรรม 1', cr: 3 },
+      { code: '5101103', name: 'ปฏิบัติการฟิสิกส์วิศวกรรม 1', cr: 1 },
+      { code: '5101104', name: 'การเขียนแบบวิศวกรรม', cr: 3 },
+      { code: '5104101', name: 'พื้นฐานวิศวกรรมไฟฟ้าและอิเล็กทรอนิกส์', cr: 3 },
+      { code: '5104201', name: 'วงจรไฟฟ้ากระแสตรง', cr: 3 },
+      { code: '5104202', name: 'ปฏิบัติการวงจรไฟฟ้ากระแสตรง', cr: 1 },
+      { code: '5104203', name: 'วงจรไฟฟ้ากระแสสลับ', cr: 3 },
+      { code: '5104204', name: 'ปฏิบัติการวงจรไฟฟ้ากระแสสลับ', cr: 1 },
+      { code: '5104205', name: 'อิเล็กทรอนิกส์พื้นฐาน', cr: 3 },
+      { code: '5104206', name: 'ปฏิบัติการอิเล็กทรอนิกส์พื้นฐาน', cr: 1 },
+      { code: '5104207', name: 'ดิจิทัลและลอจิก', cr: 3 },
+      { code: '5104208', name: 'ปฏิบัติการดิจิทัลและลอจิก', cr: 1 },
+      { code: '5104212', name: 'เครื่องกลไฟฟ้ากระแสตรงและกระแสสลับ', cr: 6 },
+      { code: '5105301', name: 'การวิเคราะห์วงจรไฟฟ้า', cr: 10 }
+    ];
 
     const INITIAL_COURSES = [
-      ['0663002','วิศวกรสังคม',3,'2-2-5','1/2569','passed','A','19, 26 ก.ค. 69 / 2, 9, 16, 23 ส.ค. 69','07:00','19:00','สป13-302','หมู่ 31','ผศ. ว่าที่ร้อยตรี ดร.ธเนศ เกตุทอง','ออกเกรดแล้ว (A)'],
-      ['0661002','ภาษาอังกฤษเพื่อการสื่อสาร',3,'3-0-6','1/2569','active','','6, 13, 20, 27 ก.ย. 69 / 4 ต.ค. 69','07:00','18:00','สป13-302','หมู่ 31','อ.เพ็ญพิสุทธิ์ ศิริ','กำลังส่งเกรด'],
-      ['0662001','ชีวิตวิถีใหม่',3,'3-0-6','1/2569','active','','11, 18, 25 ต.ค. 69 / 1, 8 พ.ย. 69','07:00','18:00','สป13-302','หมู่ 31','อ. ดร.น้ำอ้อย สุขเสนา','กำลังส่งเกรด'],
-      ['5105302','อิเล็กทรอนิกส์อุตสาหกรรม',3,'2-2-5','1/2569','active','','15, 22, 29 พ.ย. 69 / 13, 20, 27 ธ.ค. 69','07:00','19:00','สป13-302','หมู่ 30','ผศ.ธวัชชัย สอนสนาม, ผศ.สถาพร จำรัสเลิศลักษณ์',''],
-      ['0663001','ทักษะความเข้าใจและใช้เทคโนโลยีดิจิทัล',3,'2-2-5','2/2569','idle','','10, 17, 24, 31 ม.ค. 70 / 7, 14 ก.พ. 70','07:00','19:00','สป13-302','หมู่ 31','อ.วรรณพร จิตรสังวรณ์',''],
-      ['0661004','ภาษาอังกฤษเพื่อการพัฒนาคุณภาพชีวิต',3,'3-0-6','2/2569','idle','','28 ก.พ. 70 / 7, 14, 21, 28 มี.ค. 70','07:00','18:00','สป13-302','หมู่ 30','อ.พิชามญช์ บุญช่วย',''],
-      ['5104316','การส่องสว่างและการประยุกต์ใช้งาน',3,'2-2-5','2/2569','idle','','4, 11, 18, 25 เม.ย. 70 / 2, 9 พ.ค. 70','07:00','19:00','สป13-302','หมู่ 30','อ.ชาญฉจิต วรรณนุรักษ์, อ.ประยุทธ นิสภกุล',''],
-      ['5206223','ภาษาอังกฤษในงานอุตสาหกรรม',3,'2-2-5','2/2569','idle','','16, 23, 30 พ.ค. 70 / 6, 13, 20 มิ.ย. 70','07:00','19:00','สป13-302','หมู่ 31','อ.วงจันทร์ นุ่นคง',''],
-      ['5206506','ทักษะการอ่านภาษาอังกฤษในงานอุตสาหกรรม',3,'2-2-5','3/2569'],
-      ['5104435','การออกแบบและประมาณการติดตั้งระบบไฟฟ้า',3,'3-0-6','3/2569'],
-      ['5104319','การวัดและการควบคุมทางอุตสาหกรรม',3,'2-2-5','3/2569'],
-      ['5104314','การควบคุมมอเตอร์ไฟฟ้า',1,'1-0-2','1/2570'],
-      ['5104315','ปฏิบัติการควบคุมมอเตอร์ไฟฟ้า',2,'0-4-2','1/2570'],
-      ['5104433','ระบบเครื่องทำความเย็นและเครื่องปรับอากาศ',1,'1-0-2','1/2570'],
-      ['5104434','ปฏิบัติการระบบเครื่องทำความเย็นและเครื่องปรับอากาศ',2,'0-4-2','1/2570'],
-      ['5104320','การเขียนโปรแกรมไมโครโปรเซสเซอร์และไมโครคอนโทรลเลอร์',3,'2-2-5','1/2570'],
-      ['5104321','นิวเมติกส์และไฮดรอลิกส์',3,'2-2-5','1/2570'],
-      ['5104317','โปรแกรมเมเบิลลอจิกคอนโทรลเลอร์และการควบคุมอัตโนมัติ',1,'1-0-2','2/2570'],
-      ['5104318','ปฏิบัติการโปรแกรมเมเบิลลอจิกคอนโทรลเลอร์และการควบคุมอัตโนมัติ',2,'0-4-2','2/2570'],
-      ['5104442','ระบบโซล่าเซลล์และพลังงานไฟฟ้า',3,'2-2-5','2/2570'],
-      ['5104438','โครงงานพิเศษเทคโนโลยีไฟฟ้า',3,'0-6-3','2/2570'],
-      ['5104437','สัมมนาทางเทคโนโลยีไฟฟ้า',1,'0-2-1','2/2570'],
-      ['5104439','เตรียมสหกิจศึกษาด้านเทคโนโลยีไฟฟ้า',1,'0-0-45','2/2570'],
-      ['5104440','สหกิจศึกษาด้านเทคโนโลยีไฟฟ้า',6,'0-0-16','3/2570'],
-      ['5104210','การติดตั้งไฟฟ้าภายในและภายนอกอาคาร',1,'1-0-2','1/2571'],
-      ['5104211','ปฏิบัติการติดตั้งไฟฟ้าภายในและภายนอกอาคาร',2,'0-4-2','1/2571'],
-      ['5104213','ปฏิบัติการเครื่องกลไฟฟ้ากระแสตรงและกระแสสลับ',3,'0-6-3','1/2571'],
-      ['5105101','อุปกรณ์ไฟฟ้าและอิเล็กทรอนิกส์',1,'1-0-2','1/2571'],
-      ['5105102','ปฏิบัติการอุปกรณ์ไฟฟ้าและอิเล็กทรอนิกส์',2,'0-4-2','1/2571']
-    ].map(([code,name,cr,hours,term,status='idle',grade='',days='',start='',end='',room='',section='',teacher='',note='']) =>
-      ({ code, name, cr, hours, term, status, grade, days, start, end, room, section, teacher, note }));
+      {
+        code: '0663002', name: 'วิศวกรสังคม', cr: 3, hours: '2-2-5', term: '1/2569',
+        status: 'passed', grade: 'A',
+        days: '19, 26 ก.ค. 69 / 2, 9, 16, 23 ส.ค. 69', start: '07:00', end: '19:00',
+        room: 'สป13-302', section: 'หมู่ 31', teacher: 'ผศ. ว่าที่ร้อยตรี ดร.ธเนศ เกตุทอง', note: 'ออกเกรดแล้ว (A)'
+      },
+      {
+        code: '0661002', name: 'ภาษาอังกฤษเพื่อการสื่อสาร', cr: 3, hours: '3-0-6', term: '1/2569',
+        status: 'active', grade: '',
+        days: '6, 13, 20, 27 ก.ย. 69 / 4 ต.ค. 69', start: '07:00', end: '18:00',
+        room: 'สป13-302', section: 'หมู่ 31', teacher: 'อ.เพ็ญพิสุทธิ์ ศิริ', note: 'กำลังส่งเกรด'
+      },
+      {
+        code: '0662001', name: 'ชีวิตวิถีใหม่', cr: 3, hours: '3-0-6', term: '1/2569',
+        status: 'active', grade: '',
+        days: '11, 18, 25 ต.ค. 69 / 1, 8 พ.ย. 69', start: '07:00', end: '18:00',
+        room: 'สป13-302', section: 'หมู่ 31', teacher: 'อ. ดร.น้ำอ้อย สุขเสนา', note: 'กำลังส่งเกรด'
+      },
+      {
+        code: '5105302', name: 'อิเล็กทรอนิกส์อุตสาหกรรม', cr: 3, hours: '2-2-5', term: '1/2569',
+        status: 'active', grade: '',
+        days: '15, 22, 29 พ.ย. 69 / 13, 20, 27 ธ.ค. 69', start: '07:00', end: '19:00',
+        room: 'สป13-302', section: 'หมู่ 30', teacher: 'ผศ.ธวัชชัย สอนสนาม, อ.กฤชทร เจริญศุภโชคกุล, ผศ.สถาพร จำรัสเลิศลักษณ์', note: ''
+      },
+      {
+        code: '0663001', name: 'ทักษะความเข้าใจและใช้เทคโนโลยีดิจิทัล', cr: 3, hours: '2-2-5', term: '2/2569',
+        status: 'idle', grade: '',
+        days: '10, 17, 24, 31 ม.ค. 70 / 7, 14 ก.พ. 70', start: '07:00', end: '19:00',
+        room: 'สป13-302', section: 'หมู่ 31', teacher: 'อ.วรรณพร จิตรสังวรณ์', note: ''
+      },
+      {
+        code: '0661004', name: 'ภาษาอังกฤษเพื่อการพัฒนาคุณภาพชีวิต', cr: 3, hours: '3-0-6', term: '2/2569',
+        status: 'idle', grade: '',
+        days: '28 ก.พ. 70 / 7, 14, 21, 28 มี.ค. 70', start: '07:00', end: '18:00',
+        room: 'สป13-302', section: 'หมู่ 30', teacher: 'อ.พิชามญช์ บุญช่วย', note: ''
+      },
+      {
+        code: '5104316', name: 'การส่องสว่างและการประยุกต์ใช้งาน', cr: 3, hours: '2-2-5', term: '2/2569',
+        status: 'idle', grade: '',
+        days: '4, 11, 18, 25 เม.ย. 70 / 2, 9 พ.ค. 70', start: '07:00', end: '19:00',
+        room: 'สป13-302', section: 'หมู่ 30', teacher: 'อ.ชาญฉจิต วรรณนุรักษ์, อ.ประยุทธ นิสภกุล', note: ''
+      },
+      {
+        code: '5206223', name: 'ภาษาอังกฤษในงานอุตสาหกรรม', cr: 3, hours: '2-2-5', term: '2/2569',
+        status: 'idle', grade: '',
+        days: '16, 23, 30 พ.ค. 70 / 6, 13, 20 มิ.ย. 70', start: '07:00', end: '19:00',
+        room: 'สป13-302', section: 'หมู่ 31', teacher: 'อ.วงจันทร์ นุ่นคง', note: ''
+      },
+      { code: '5206506', name: 'ทักษะการอ่านภาษาอังกฤษในงานอุตสาหกรรม', cr: 3, hours: '2-2-5', term: '3/2569', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5104435', name: 'การออกแบบและประมาณการติดตั้งระบบไฟฟ้า', cr: 3, hours: '3-0-6', term: '3/2569', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5104319', name: 'การวัดและการควบคุมทางอุตสาหกรรม', cr: 3, hours: '2-2-5', term: '3/2569', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5104314', name: 'การควบคุมมอเตอร์ไฟฟ้า', cr: 1, hours: '1-0-2', term: '1/2570', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5104315', name: 'ปฏิบัติการควบคุมมอเตอร์ไฟฟ้า', cr: 2, hours: '0-4-2', term: '1/2570', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5104433', name: 'ระบบเครื่องทำความเย็นและเครื่องปรับอากาศ', cr: 1, hours: '1-0-2', term: '1/2570', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5104434', name: 'ปฏิบัติการระบบเครื่องทำความเย็นและเครื่องปรับอากาศ', cr: 2, hours: '0-4-2', term: '1/2570', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5104320', name: 'การเขียนโปรแกรมไมโครโปรเซสเซอร์และไมโครคอนโทรลเลอร์', cr: 3, hours: '2-2-5', term: '1/2570', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5104321', name: 'นิวเมติกส์และไฮดรอลิกส์', cr: 3, hours: '2-2-5', term: '1/2570', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5104317', name: 'โปรแกรมเมเบิลลอจิกคอนโทรลเลอร์และการควบคุมอัตโนมัติ', cr: 1, hours: '1-0-2', term: '2/2570', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5104318', name: 'ปฏิบัติการโปรแกรมเมเบิลลอจิกคอนโทรลเลอร์และการควบคุมอัตโนมัติ', cr: 2, hours: '0-4-2', term: '2/2570', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5104442', name: 'ระบบโซล่าเซลล์และพลังงานไฟฟ้า', cr: 3, hours: '2-2-5', term: '2/2570', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5104438', name: 'โครงงานพิเศษเทคโนโลยีไฟฟ้า', cr: 3, hours: '0-6-3', term: '2/2570', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5104437', name: 'สัมมนาทางเทคโนโลยีไฟฟ้า', cr: 1, hours: '0-2-1', term: '2/2570', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5104439', name: 'เตรียมสหกิจศึกษาด้านเทคโนโลยีไฟฟ้า', cr: 1, hours: '0-0-45', term: '2/2570', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5104440', name: 'สหกิจศึกษาด้านเทคโนโลยีไฟฟ้า', cr: 6, hours: '0-0-16', term: '3/2570', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5104210', name: 'การติดตั้งไฟฟ้าภายในและภายนอกอาคาร', cr: 1, hours: '1-0-2', term: '1/2571', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5104211', name: 'ปฏิบัติการติดตั้งไฟฟ้าภายในและภายนอกอาคาร', cr: 2, hours: '0-4-2', term: '1/2571', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5104213', name: 'ปฏิบัติการเครื่องกลไฟฟ้ากระแสตรงและกระแสสลับ', cr: 3, hours: '0-6-3', term: '1/2571', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5105101', name: 'อุปกรณ์ไฟฟ้าและอิเล็กทรอนิกส์', cr: 1, hours: '1-0-2', term: '1/2571', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' },
+      { code: '5105102', name: 'ปฏิบัติการอุปกรณ์ไฟฟ้าและอิเล็กทรอนิกส์', cr: 2, hours: '0-4-2', term: '1/2571', status: 'idle', grade: '', days: '', start: '', end: '', room: '', section: '', teacher: '', note: '' }
+    ];
+
+    const VALID_CODES = new Set(INITIAL_COURSES.map(c => c.code));
 
     const HOLIDAYS = [
-      ['24 พ.ค. 69','2026-05-24','วันวิสาขบูชา'],
-      ['31 พ.ค. 69','2026-05-31','วันหยุดชดเชยวันวิสาขบูชา'],
-      ['7 มิ.ย. 69','2026-06-07','วันหยุดชดเชยวันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าฯ พระบรมราชินี'],
-      ['26 ก.ค. 69','2026-07-26','วันอาสาฬหบูชา'],
-      ['2 ส.ค. 69','2026-08-02','วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว'],
-      ['30 ส.ค. 69','2026-08-30','งดการเรียนการสอน วันซ้อมรับพระราชทานปริญญาบัตร'],
-      ['11 ต.ค. 69','2026-10-11','วันหยุดชดเชยวันคล้ายวันสวรรคต ร.9'],
-      ['25 ต.ค. 69','2026-10-25','วันปิยมหาราช'],
-      ['6 ธ.ค. 69','2026-12-06','วันหยุดชดเชยวันคล้ายวันพระราชสมภพ ร.9'],
-      ['3 ม.ค. 70','2027-01-03','วันขึ้นปีใหม่'],
-      ['21 ก.พ. 70','2027-02-21','งดการเรียนการสอน วันมาฆบูชา']
-    ].map(([date, iso, reason]) => ({ date, iso, reason }));
+      { iso: '2026-08-30', date: '30 ส.ค. 69', reason: 'งดการเรียนการสอน วันซ้อมรับพระราชทานปริญญาบัตร' },
+      { iso: '2026-12-06', date: '6 ธ.ค. 69', reason: 'งดการเรียนการสอน วันหยุดต่อเนื่อง วันพ่อแห่งชาติ' },
+      { iso: '2027-01-03', date: '3 ม.ค. 70', reason: 'งดการเรียนการสอน วันขึ้นปีใหม่' },
+      { iso: '2027-02-21', date: '21 ก.พ. 70', reason: 'งดการเรียนการสอน วันมาฆบูชา' }
+    ];
 
     const state = {
       tab: 'overview',
@@ -997,9 +1241,14 @@
       planStatus: 'ALL',
       search: '',
       scheduleTerm: '1/2569',
-      selectedSundayIso: null, // Interactive Sunday preview on Overview
+      selectedSundayIso: null,
+      simMode: false,
+      simGrades: {},
+      simTarget: 3.5,
       courses: [],
       photos: {},
+      attendance: {},
+      tasks: {},
       bundledPhotos: {},
       migrated5105302: false,
       pendingPhotoTeacherId: null,
@@ -1007,85 +1256,153 @@
       viewingTeacherId: null
     };
 
+    const $ = id => document.getElementById(id);
     const imgCache = new Map();
     let appIconUrl = '';
 
-    // Core utilities & XSS protection
-    const $ = id => document.getElementById(id);
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    const clean = (v, n = 180) => String(v ?? '').trim().slice(0, n);
-    const isSafeImg = s => typeof s === 'string' && /^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(s.trim());
-    const dateKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-
-    function applyTheme(t) {
-      const mode = t === 'dark' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', mode);
-      $('meta-theme-color').setAttribute('content', mode === 'dark' ? '#0C0D10' : '#FFFFFF');
-      $('meta-status-style').setAttribute('content', mode === 'dark' ? 'black-translucent' : 'default');
-      $('theme-btn').textContent = mode === 'dark' ? 'สว่าง' : 'มืด';
-      try { localStorage.setItem(THEME_KEY, mode); } catch {}
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     }
 
-    function sanitizeCourse(base, inc) {
-      if (!inc || typeof inc !== 'object') return { ...base };
-      const status = VALID_ST.has(inc.status) ? inc.status : base.status;
-      const grade = (typeof inc.grade === 'string' && GRADE_POINTS[inc.grade] !== undefined) ? inc.grade : (status === 'passed' ? base.grade : '');
-      const pick = (k, n) => inc[k] !== undefined ? clean(inc[k], n) : base[k];
+    function clean(v, max = 160) {
+      return typeof v === 'string' ? v.trim().slice(0, max) : '';
+    }
+
+    function isSafeImg(v) {
+      return typeof v === 'string' && (/^data:image\/(png|jpeg|jpg|webp);base64,/i.test(v) || /^t([1-9]|1[01])\.(jpg|jpeg|png|webp)$/i.test(v));
+    }
+
+    function sanitizeCourse(base, raw) {
+      if (!raw || typeof raw !== 'object') return { ...base };
+      const st = ['idle', 'active', 'passed', 'failed'].includes(raw.status) ? raw.status : base.status;
+      const g = GRADES.includes(raw.grade) ? raw.grade : '';
       return {
-        ...base, status, grade,
-        days: pick('days'), start: pick('start', 20), end: pick('end', 20),
-        room: pick('room', 40), section: pick('section', 30), teacher: pick('teacher'), note: pick('note')
+        ...base,
+        status: g ? 'passed' : st,
+        grade: g,
+        days: raw.days !== undefined ? clean(raw.days, 120) : base.days,
+        start: raw.start !== undefined ? clean(raw.start, 10) : base.start,
+        end: raw.end !== undefined ? clean(raw.end, 10) : base.end,
+        room: raw.room !== undefined ? clean(raw.room, 40) : base.room,
+        section: raw.section !== undefined ? clean(raw.section, 40) : base.section,
+        teacher: raw.teacher !== undefined ? clean(raw.teacher, 180) : base.teacher,
+        note: raw.note !== undefined ? clean(raw.note, 120) : base.note
       };
     }
 
-    function svgAvatar(t) {
-      const tones = ['#E5E7EB', '#E2E8F0', '#EDE9FE', '#E0F2FE', '#FEF3C7'];
-      const bg = tones[Math.max(0, FACULTY.findIndex(f => f.id === t.id)) % tones.length];
-      const init = (t.name || '?').replace(/^(ผศ\.|รศ\.|ศ\.|ว่าที่ร้อยตรี|ดร\.|อ\.)\s*/g, '').trim().slice(0, 2);
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320"><rect width="320" height="320" fill="${bg}"/><text x="160" y="182" text-anchor="middle" fill="#1F2937" font-family="sans-serif" font-size="88" font-weight="700">${esc(init)}</text></svg>`
-      );
+    function sanitizeAttendance(raw) {
+      const out = {};
+      if (!raw || typeof raw !== 'object') return out;
+      for (const [code, rec] of Object.entries(raw)) {
+        if (!VALID_CODES.has(code) || !rec || typeof rec !== 'object') continue;
+        const cleanRec = {};
+        for (const [iso, val] of Object.entries(rec)) {
+          if (/^\d{4}-\d{2}-\d{2}$/.test(iso) && (val === 'present' || val === 'absent')) cleanRec[iso] = val;
+        }
+        if (Object.keys(cleanRec).length) out[code] = cleanRec;
+      }
+      return out;
     }
 
-    const getPortrait = t => (state.photos[t.id] && isSafeImg(state.photos[t.id])) ? state.photos[t.id] : (state.bundledPhotos[t.id] || svgAvatar(t));
+    function sanitizeTasks(raw) {
+      const out = {};
+      if (!raw || typeof raw !== 'object') return out;
+      for (const [code, list] of Object.entries(raw)) {
+        if (!VALID_CODES.has(code) || !Array.isArray(list)) continue;
+        const items = list
+          .filter(it => it && typeof it === 'object' && clean(it.text, 140))
+          .slice(0, 30)
+          .map((it, idx) => ({
+            id: clean(it.id, 32) || `tk_${Date.now()}_${idx}`,
+            text: clean(it.text, 140),
+            due: clean(it.due, 24),
+            done: Boolean(it.done)
+          }));
+        if (items.length) out[code] = items;
+      }
+      return out;
+    }
+
+    function svgAvatar(t) {
+      const idx = Math.max(0, FACULTY.findIndex(x => x.id === t.id));
+      const palette = ['#1D4ED8', '#0F766E', '#B45309', '#4338CA', '#BE123C', '#0369A1'];
+      const bg = palette[idx % palette.length];
+      const stripped = String(t.name || 'อ.').replace(/^(ผศ\.\s*ว่าที่ร้อยตรี\s*ดร\.|ผศ\.|อ\.\s*ดร\.|อ\.)\s*/, '');
+      const ch = stripped.slice(0, 2) || 'อ.';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 240 300">
+        <rect width="240" height="300" fill="${bg}" fill-opacity="0.14"/>
+        <circle cx="120" cy="112" r="46" fill="${bg}" fill-opacity="0.22"/>
+        <path d="M40 282c0-48 36-78 80-78s80 30 80 78" fill="${bg}" fill-opacity="0.22"/>
+        <text x="120" y="124" text-anchor="middle" fill="${bg}" font-family="sans-serif" font-size="34" font-weight="700">${esc(ch)}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function getPortrait(t) {
+      return state.photos[t.id] || state.bundledPhotos[t.id] || svgAvatar(t);
+    }
 
     function resolveTeachers(c) {
-      return (c.teacher || '').split(',').map(s => s.trim()).filter(Boolean).map(name =>
-        FACULTY.find(t => t.name === name || name.includes(t.name.replace(/^อ\.|^ผศ\.\s*ว่าที่ร้อยตรี\s*ดร\.|^ผศ\.|^อ\.\s*ดร\./, '').trim()))
-        || { id: 'custom_' + name, name }
-      );
+      return String(c.teacher || '').split(',').map(s => s.trim()).filter(Boolean).map(name => {
+        const hit = FACULTY.find(f => {
+          const core = f.name.replace(/^(ผศ\.\s*ว่าที่ร้อยตรี\s*ดร\.|ผศ\.|อ\.\s*ดร\.|อ\.)\s*/, '').trim();
+          return f.name === name || name.includes(core);
+        });
+        return hit || { id: 'custom_' + name, name, role: 'อาจารย์ผู้สอน' };
+      });
     }
 
     function hydrate() {
-      const fresh = INITIAL_COURSES.map(c => ({ ...c }));
+      const fresh = JSON.parse(JSON.stringify(INITIAL_COURSES));
       let saved = null;
-      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch {}
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) saved = JSON.parse(raw);
+      } catch {}
 
       if (saved && Array.isArray(saved.courses)) {
         const map = new Map(saved.courses.filter(c => c && c.code).map(c => [c.code, c]));
         state.courses = fresh.map(b => sanitizeCourse(b, map.get(b.code)));
         state.migrated5105302 = Boolean(saved.migrated5105302);
+        state.attendance = sanitizeAttendance(saved.attendance);
+        state.tasks = sanitizeTasks(saved.tasks);
         state.photos = {};
         if (saved.photos && typeof saved.photos === 'object') {
-          for (const [k, v] of Object.entries(saved.photos)) if (/^t([1-9]|10)$/.test(k) && isSafeImg(v)) state.photos[k] = v;
+          for (const [k, v] of Object.entries(saved.photos)) {
+            if (/^t([1-9]|1[01])$/.test(k) && isSafeImg(v)) state.photos[k] = v;
+          }
         }
       } else {
-        state.courses = fresh; state.photos = {}; state.migrated5105302 = true;
+        state.courses = fresh;
+        state.photos = {};
+        state.attendance = {};
+        state.tasks = {};
+        state.migrated5105302 = true;
       }
 
-      // Repair stale cached 5105302 dates from earlier revisions without overwriting user grades
-      const c510 = state.courses.find(c => c.code === '5105302');
+      // Auto-migrate 5105302 schedule & 3rd lecturer from official DRU sheet
+      const c510 = state.courses.find(x => x.code === '5105302');
       if (c510) {
-        if (c510.days && (c510.days.includes('ส.ค.') || c510.days.includes('ก.ย.'))) c510.days = '15, 22, 29 พ.ย. 69 / 13, 20, 27 ธ.ค. 69';
         if (!state.migrated5105302 && c510.status === 'idle') c510.status = 'active';
+        if (c510.days && (/ส\.ค\.|ก\.ย\./.test(c510.days))) {
+          c510.days = '15, 22, 29 พ.ย. 69 / 13, 20, 27 ธ.ค. 69';
+        }
+        if (c510.teacher && !c510.teacher.includes('กฤชทร')) {
+          c510.teacher = 'ผศ.ธวัชชัย สอนสนาม, อ.กฤชทร เจริญศุภโชคกุล, ผศ.สถาพร จำรัสเลิศลักษณ์';
+        }
+        state.migrated5105302 = true;
       }
-      state.migrated5105302 = true;
 
+      // Recover uploaded teacher photos from legacy keys if missing
       for (const k of LEGACY_KEYS) {
         try {
-          const p = JSON.parse(localStorage.getItem(k) || 'null');
+          const raw = localStorage.getItem(k);
+          if (!raw) continue;
+          const p = JSON.parse(raw);
           if (p && p.photos && typeof p.photos === 'object') {
-            for (const [tid, src] of Object.entries(p.photos)) if (/^t([1-9]|10)$/.test(tid) && !state.photos[tid] && isSafeImg(src)) state.photos[tid] = src;
+            for (const [id, src] of Object.entries(p.photos)) {
+              if (/^t([1-9]|1[01])$/.test(id) && !state.photos[id] && isSafeImg(src)) state.photos[id] = src;
+            }
           }
         } catch {}
       }
@@ -1093,60 +1410,54 @@
     }
 
     function persist() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ courses: state.courses, photos: state.photos, migrated5105302: state.migrated5105302 })); }
-      catch { showToast('พื้นที่จัดเก็บเต็ม กรุณาสำรองไฟล์ JSON'); }
-    }
-
-    function loadImg(url) {
-      if (imgCache.has(url)) return imgCache.get(url);
-      const p = new Promise(res => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = url; });
-      imgCache.set(url, p);
-      return p;
-    }
-
-    async function probePhotos() {
-      let ok = false;
-      for (const t of FACULTY) {
-        for (const ext of ['jpg', 'jpeg', 'png', 'webp']) {
-          const url = `./${t.id}.${ext}`;
-          if (await loadImg(url)) { state.bundledPhotos[t.id] = url; ok = true; break; }
-        }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          courses: state.courses,
+          photos: state.photos,
+          attendance: state.attendance,
+          tasks: state.tasks,
+          migrated5105302: state.migrated5105302
+        }));
+      } catch {
+        showToast('พื้นที่จัดเก็บเต็ม กรุณาสำรองไฟล์ JSON');
       }
-      if (ok) render();
     }
 
-    function buildAppIcon() {
-      const cv = document.createElement('canvas'); cv.width = cv.height = 512;
-      const ctx = cv.getContext('2d');
-      ctx.fillStyle = '#121418'; ctx.fillRect(0, 0, 512, 512);
-      ctx.fillStyle = '#3B82F6'; ctx.fillRect(0, 0, 512, 24);
-      ctx.fillStyle = '#9CA3AF'; ctx.font = '600 34px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('EE · มรภ.ธนบุรี', 256, 156);
-      ctx.fillStyle = '#FFFFFF'; ctx.font = '800 120px sans-serif'; ctx.fillText('69/16', 256, 296);
-      ctx.fillStyle = '#60A5FA'; ctx.font = '600 32px sans-serif'; ctx.fillText('ตารางเรียนวันอาทิตย์', 256, 384);
-      appIconUrl = cv.toDataURL('image/png');
-      $('apple-touch-icon-link').href = $('favicon-link').href = appIconUrl;
+    function dateKey(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    // Parse Thai course dates -> auto "เรียนเสร็จแล้วรอเกรดออก", live class bar, interactive Sunday calendar
     function parseCourseDates(c) {
-      if (!c?.days) return [];
-      const toCE = y => y >= 2400 ? y - 543 : y < 100 ? (2500 + y) - 543 : y;
-      const yearMatches = String(c.days).match(/(?:25\d{2}|\b\d{2}\b)(?=\s*(?:\/|$))/g);
-      const termYear = Number(String(c.term || '').split('/')[1]);
-      const fallbackYear = yearMatches ? toCE(Number(yearMatches[yearMatches.length - 1])) : (termYear ? toCE(termYear) : new Date().getFullYear());
+      const str = String(c.days || '').trim();
+      if (!str) return [];
       const out = [];
-      for (const seg of String(c.days).split('/')) {
-        const mKey = Object.keys(TH_MONTHS).find(k => seg.includes(k));
-        if (!mKey) continue;
-        const [before, after = ''] = seg.split(mKey);
-        const yMatch = after.match(/\d{2,4}/);
-        const ceYear = yMatch ? toCE(Number(yMatch[0])) : fallbackYear;
-        for (const dStr of (before.match(/\d{1,2}/g) || [])) {
-          const d = Number(dStr);
-          if (d >= 1 && d <= 31) out.push(new Date(ceYear, TH_MONTHS[mKey], d));
+      const parts = str.split('/').map(s => s.trim()).filter(Boolean);
+      const fallbackYear = Number(String(c.term || '1/2569').split('/')[1] || 2569) - 543;
+
+      for (const part of parts) {
+        const m = part.match(/^([\d,\s]+)\s*(ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\.)\s*(\d{2,4})?$/);
+        if (!m) continue;
+        const mon = MON_MAP[m[2]];
+        let yr = fallbackYear;
+        if (m[3]) {
+          const n = Number(m[3]);
+          yr = n < 100 ? (2500 + n) - 543 : n > 2400 ? n - 543 : n;
         }
+        const days = m[1].split(',').map(x => Number(x.trim())).filter(n => n >= 1 && n <= 31);
+        for (const day of days) out.push(new Date(yr, mon, day));
       }
-      return out.sort((a, b) => a - b);
+      return out.sort((a, b) => a.getTime() - b.getTime());
+    }
+
+    function buildSessionMap() {
+      const map = new Map();
+      for (const c of state.courses) {
+        const dates = parseCourseDates(c);
+        dates.forEach((d, idx) => {
+          map.set(dateKey(d), { course: c, num: idx + 1, total: dates.length, date: d });
+        });
+      }
+      return map;
     }
 
     function isWaitingGrade(c) {
@@ -1159,183 +1470,392 @@
       return Date.now() > endAt.getTime();
     }
 
-    function buildSessionMap() {
-      const map = new Map();
-      for (const c of state.courses) {
-        const dates = parseCourseDates(c);
-        dates.forEach((d, idx) => {
-          map.set(dateKey(d), { course: c, date: d, num: idx + 1, total: dates.length });
-        });
-      }
-      return map;
+    function gradeDueInfo(c) {
+      if (!isWaitingGrade(c)) return null;
+      const dates = parseCourseDates(c);
+      if (!dates.length) return null;
+      const last = dates[dates.length - 1];
+      const due = new Date(last.getFullYear(), last.getMonth(), last.getDate() + 14);
+      const now = new Date(), today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const daysLeft = Math.round((due.getTime() - today0.getTime()) / 86400000);
+      const dueStr = `${due.getDate()} ${TH_MON[due.getMonth()]} ${String(due.getFullYear() + 543).slice(-2)}`;
+      const label = daysLeft < 0
+        ? `ครบกำหนดส่งเกรด ${dueStr} (เลยมา ${Math.abs(daysLeft)} วัน)`
+        : daysLeft === 0
+        ? `ครบกำหนดส่งเกรดวันนี้ (${dueStr})`
+        : `ครบกำหนดส่งเกรด ${dueStr} (อีก ${daysLeft} วัน)`;
+      return { dueStr, daysLeft, overdue: daysLeft < 0, label };
     }
 
     function statusMeta(c) {
       if (c.status === 'passed') return { cls: 'st-ok', text: c.grade ? `ผ่าน · ${c.grade}` : 'ผ่านแล้ว' };
       if (c.status === 'failed') return { cls: 'st-bad', text: 'ไม่ผ่าน / W' };
       if (isWaitingGrade(c)) return { cls: 'st-wait', text: 'เรียนเสร็จแล้วรอเกรดออก' };
-      if (c.status === 'active') return { cls: 'st-warn', text: c.note ? `กำลังเรียน · ${c.note}` : 'กำลังเรียน' };
-      return { cls: 'st-dim', text: 'ยังไม่เรียน' };
+      if (c.status === 'active') return { cls: 'st-act', text: 'กำลังเรียน' };
+      return { cls: 'st-idle', text: 'ยังไม่เรียน' };
+    }
+
+    function getAtt(code, iso) {
+      return state.attendance[code]?.[iso] || '';
+    }
+
+    function toggleAtt(code, iso) {
+      if (!VALID_CODES.has(code) || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return;
+      if (!state.attendance[code]) state.attendance[code] = {};
+      const cur = state.attendance[code][iso] || '';
+      const next = cur === '' ? 'present' : cur === 'present' ? 'absent' : '';
+      if (next) state.attendance[code][iso] = next;
+      else delete state.attendance[code][iso];
+      if (!Object.keys(state.attendance[code]).length) delete state.attendance[code];
+      persist();
+      render();
+      if (state.editingCourseCode === code) openCourseModal(code);
+      showToast(next === 'present' ? 'บันทึกเข้าเรียน ✓' : next === 'absent' ? 'บันทึกขาดเรียน ✕' : 'ล้างสถานะเช็กชื่อแล้ว');
+    }
+
+    function attSummary(c, datesArg) {
+      const dates = datesArg || parseCourseDates(c);
+      if (!dates.length) return null;
+      const rec = state.attendance[c.code] || {};
+      let present = 0, absent = 0;
+      for (const d of dates) {
+        const v = rec[dateKey(d)];
+        if (v === 'present') present++;
+        else if (v === 'absent') absent++;
+      }
+      const total = dates.length;
+      const maxAbsent = Math.floor(total * 0.2);
+      const attendPct = Math.round(((total - absent) / total) * 100);
+      return {
+        total, present, absent, maxAbsent, attendPct,
+        danger: absent > maxAbsent,
+        warn: absent > 0 && absent === maxAbsent
+      };
+    }
+
+    function getCourseTasks(code) {
+      return state.tasks[code] || [];
+    }
+
+    function getAllTasks() {
+      const out = [];
+      for (const c of state.courses) {
+        for (const t of getCourseTasks(c.code)) out.push({ ...t, code: c.code, courseName: c.name });
+      }
+      return out.sort((a, b) => Number(a.done) - Number(b.done));
+    }
+
+    function addTask(code, text, due = '') {
+      const cleanText = clean(text, 140), cleanDue = clean(due, 24);
+      if (!VALID_CODES.has(code) || !cleanText) return false;
+      if (!state.tasks[code]) state.tasks[code] = [];
+      state.tasks[code].unshift({ id: 'tk_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), text: cleanText, due: cleanDue, done: false });
+      persist();
+      render();
+      if (state.editingCourseCode === code) renderModalTaskList(code);
+      showToast('เพิ่มงานค้างแล้ว');
+      return true;
+    }
+
+    function toggleTask(code, id) {
+      const list = state.tasks[code];
+      if (!list) return;
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      persist();
+      render();
+      if (state.editingCourseCode === code) renderModalTaskList(code);
+      showToast(item.done ? 'ติ๊กเสร็จแล้ว ✓' : 'ย้ายกลับเป็นงานค้าง');
+    }
+
+    function deleteTask(code, id) {
+      const list = state.tasks[code];
+      if (!list) return;
+      state.tasks[code] = list.filter(x => x.id !== id);
+      if (!state.tasks[code].length) delete state.tasks[code];
+      persist();
+      render();
+      if (state.editingCourseCode === code) renderModalTaskList(code);
+      showToast('ลบรายการงานแล้ว');
+    }
+
+    function clearDoneTasks() {
+      let removed = 0;
+      for (const code of Object.keys(state.tasks)) {
+        const before = state.tasks[code].length;
+        state.tasks[code] = state.tasks[code].filter(t => !t.done);
+        removed += before - state.tasks[code].length;
+        if (!state.tasks[code].length) delete state.tasks[code];
+      }
+      if (!removed) return;
+      persist();
+      render();
+      showToast(`ล้างงานที่เสร็จแล้ว ${removed} รายการ`);
+    }
+
+    function copyText(text, successMsg = 'คัดลอกข้อความแล้ว') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        ta.remove();
+        showToast(ok ? successMsg : 'ไม่สามารถคัดลอกได้ กรุณาลองใหม่');
+      } catch {
+        showToast('ไม่สามารถคัดลอกได้');
+      }
+    }
+
+    function copyLineSunday(iso) {
+      const sessionMap = buildSessionMap();
+      const holMap = new Map(HOLIDAYS.map(h => [h.iso, h]));
+      const sess = sessionMap.get(iso);
+      const hol = holMap.get(iso);
+      const [y, m, d] = String(iso || '').split('-').map(Number);
+      const dtStr = (y && m && d) ? `วันอาทิตย์ที่ ${d} ${TH_MON_FULL[m - 1]} ${y + 543}` : iso;
+
+      if (sess) {
+        const c = sess.course;
+        const pending = getCourseTasks(c.code).filter(t => !t.done);
+        const lines = [
+          `⚡ แจ้งเตือนตารางเรียน สป69/16`,
+          `📅 ${dtStr} (ครั้งที่ ${sess.num}/${sess.total})`,
+          `📘 ${c.code} ${c.name}`,
+          `⏰ เวลา ${c.start || '07:00'}–${c.end || '19:00'} น. (พัก 12:00–13:00)`,
+          `🏫 ห้อง ${c.room || 'สป13-302'}${c.section ? ' · ' + c.section : ''}`,
+          `👨‍🏫 ผู้สอน: ${c.teacher || '-'}`
+        ];
+        if (pending.length) {
+          lines.push(`📝 งานค้าง/นัดสอบ: ${pending.map(t => t.text + (t.due ? ` (${t.due})` : '')).join(', ')}`);
+        }
+        return copyText(lines.join('\n'), 'คัดลอกแจ้งเตือนส่งกลุ่ม LINE แล้ว');
+      }
+      if (hol) {
+        return copyText(`📢 แจ้งวันหยุด สป69/16\n📅 ${dtStr}\n🚫 ${hol.reason}`, 'คัดลอกประกาศวันหยุดส่ง LINE แล้ว');
+      }
+      copyText(`📅 ${dtStr}\nรุ่น สป69/16 ไม่มีตารางเรียนในวันอาทิตย์นี้`, 'คัดลอกข้อความส่ง LINE แล้ว');
+    }
+
+    function copyLineTerm() {
+      const term = state.scheduleTerm;
+      const items = state.courses.filter(c => c.term === term && (c.days || c.start || c.teacher || c.room));
+      if (!items.length) return showToast('ไม่มีตารางเรียนในภาคเรียนนี้');
+      const lines = [
+        `⚡ ตารางเรียนวันอาทิตย์ สป69/16 · เทอม ${term}`,
+        `🏫 ห้อง สป13-302 (พักกลางวัน 12:00–13:00 น.)`,
+        `——————————————`
+      ];
+      items.forEach((c, idx) => {
+        lines.push(
+          `${idx + 1}. ${c.code} ${c.name}`,
+          `   📅 ${c.days || 'รอประกาศ'}`,
+          `   ⏰ ${c.start || '07:00'}–${c.end || '19:00'} น. · ${c.room || 'สป13-302'}${c.section ? ' ' + c.section : ''}`,
+          `   👨‍🏫 ${c.teacher || '-'}`
+        );
+      });
+      lines.push(`——————————————`, `เช็กเกรด: ${REG_URL}`);
+      copyText(lines.join('\n'), `คัดลอกตารางเทอม ${term} ส่ง LINE แล้ว`);
+    }
+
+    function copyLineTasks() {
+      const pending = getAllTasks().filter(t => !t.done);
+      if (!pending.length) return showToast('ไม่มีงานค้างให้คัดลอก');
+      const lines = [
+        `📝 สรุปงานค้าง / นัดสอบ สป69/16 (${pending.length} รายการ)`,
+        `——————————————`
+      ];
+      pending.forEach((tk, idx) => {
+        lines.push(`${idx + 1}. [${tk.code}] ${tk.text}${tk.due ? ` (ส่ง ${tk.due})` : ''}`);
+      });
+      copyText(lines.join('\n'), 'คัดลอกสรุปงานค้างส่ง LINE แล้ว');
     }
 
     function computeStats() {
-      const trCr = TRANSFERRED.reduce((a, b) => a + b.cr, 0);
+      const trCr = TRANSFERRED.reduce((s, x) => s + x.cr, 0);
       const passed = state.courses.filter(c => c.status === 'passed');
-      const passCr = passed.reduce((a, c) => a + Number(c.cr || 0), 0);
-      const total = trCr + passCr, target = 122;
+      const passCr = passed.reduce((s, c) => s + Number(c.cr || 0), 0);
+      const target = 122;
+      const total = trCr + passCr;
+
       let pts = 0, gpCr = 0;
-      for (const c of passed) if (GRADE_POINTS[c.grade] !== undefined) { pts += GRADE_POINTS[c.grade] * Number(c.cr || 0); gpCr += Number(c.cr || 0); }
+      for (const c of passed) {
+        if (c.grade && Object.prototype.hasOwnProperty.call(GRADE_PTS, c.grade)) {
+          pts += GRADE_PTS[c.grade] * Number(c.cr || 0);
+          gpCr += Number(c.cr || 0);
+        }
+      }
       return {
-        trCr, passCr, total, target, remain: Math.max(0, target - total),
-        trPct: (trCr / target * 100).toFixed(1),
-        passPct: (passCr / target * 100).toFixed(1),
-        pct: Math.min(100, Math.round(total / target * 100)),
+        trCr, passCr, total, target,
+        remain: Math.max(0, target - total),
+        pct: Math.min(100, Math.round((total / target) * 100)),
+        trPct: Math.min(100, (trCr / target) * 100),
+        passPct: Math.min(100, (passCr / target) * 100),
         gpax: gpCr ? (pts / gpCr).toFixed(2) : '0.00',
         gpCr
       };
     }
 
-    function diffDays(iso) {
-      const [y, m, d] = String(iso || '').split('-').map(Number);
-      if (!y || !m || !d) return null;
-      const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      return Math.round((new Date(y, m - 1, d) - today) / 86400000);
+    function computeSimStats() {
+      let realPts = 0, realCr = 0, simPts = 0, simCr = 0, count = 0;
+      for (const c of state.courses) {
+        const cr = Number(c.cr || 0);
+        if (c.status === 'passed' && c.grade && Object.prototype.hasOwnProperty.call(GRADE_PTS, c.grade)) {
+          realPts += GRADE_PTS[c.grade] * cr;
+          realCr += cr;
+          simPts += GRADE_PTS[c.grade] * cr;
+          simCr += cr;
+        } else if (state.simGrades[c.code] && Object.prototype.hasOwnProperty.call(GRADE_PTS, state.simGrades[c.code])) {
+          simPts += GRADE_PTS[state.simGrades[c.code]] * cr;
+          simCr += cr;
+          count++;
+        }
+      }
+      const realVal = realCr ? realPts / realCr : 0;
+      const simVal = simCr ? simPts / simCr : 0;
+      return {
+        realGpax: realVal.toFixed(2),
+        simGpax: simVal.toFixed(2),
+        diff: simVal - realVal,
+        count,
+        totalCr: simCr
+      };
     }
 
-    /* ============================================================
-       1. OVERVIEW ("วันนี้") — Interactive Sunday Pass + Transcript Ledger
-    ============================================================ */
-    function renderOverview() {
-      const now = new Date(), today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), todayIso = dateKey(today0);
-      const s = computeStats();
-      const holMap = new Map(HOLIDAYS.map(h => [h.iso, h]));
+    function getUpcomingSundays(now) {
+      const today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diff = (7 - today0.getDay()) % 7;
+      const firstSun = new Date(today0.getFullYear(), today0.getMonth(), today0.getDate() + diff);
       const sessionMap = buildSessionMap();
-
-      // Build upcoming 6 Sundays starting from this Sunday
-      const baseSun = new Date(today0);
-      if (baseSun.getDay() !== 0) baseSun.setDate(baseSun.getDate() + (7 - baseSun.getDay()));
-      const sundays = Array.from({ length: 6 }, (_, i) => {
-        const d = new Date(baseSun.getFullYear(), baseSun.getMonth(), baseSun.getDate() + i * 7);
+      const holMap = new Map(HOLIDAYS.map(h => [h.iso, h]));
+      const list = [];
+      for (let i = 0; i < 6; i++) {
+        const d = new Date(firstSun.getFullYear(), firstSun.getMonth(), firstSun.getDate() + i * 7);
         const iso = dateKey(d);
-        return { d, iso, isToday: iso === todayIso, hol: holMap.get(iso), sess: sessionMap.get(iso) };
-      });
+        list.push({
+          d, iso,
+          isToday: iso === dateKey(today0),
+          sess: sessionMap.get(iso) || null,
+          hol: holMap.get(iso) || null
+        });
+      }
+      return list;
+    }
 
-      const defaultSun = sundays.find(x => x.isToday) || sundays.find(x => x.sess) || sundays[0];
-      const activeSun = sundays.find(x => x.iso === state.selectedSundayIso) || defaultSun;
-      const isCustomSelected = Boolean(state.selectedSundayIso && activeSun.iso !== defaultSun.iso);
+    function renderOverview() {
+      const now = new Date();
+      const s = computeStats();
+      const sundays = getUpcomingSundays(now);
+      const activeSun = sundays.find(x => x.iso === state.selectedSundayIso) || sundays[0];
+      const isCustomSelected = Boolean(state.selectedSundayIso && state.selectedSundayIso !== sundays[0].iso);
 
-      // Build Hero Pass for selected Sunday (Class Pass / Holiday Card / Free Sunday Card)
       let heroHtml = '';
-      const selDiff = Math.round((activeSun.d.getTime() - today0.getTime()) / 86400000);
-
       if (activeSun.sess) {
-        const { course: c, date, num, total } = activeSun.sess;
-        const ts = resolveTeachers(c), isToday = selDiff === 0;
-        const [sh, sm] = String(c.start || '07:00').split(':').map(Number);
-        const [eh, em] = String(c.end || '19:00').split(':').map(Number);
-        const sMin = (sh || 7) * 60 + (sm || 0), eMin = (eh || 19) * 60 + (em || 0);
+        const c = activeSun.sess.course;
+        const ts = resolveTeachers(c);
+        const [sh, sm] = (c.start || '07:00').split(':').map(Number);
+        const [eh, em] = (c.end || '19:00').split(':').map(Number);
+        const startMin = sh * 60 + sm, endMin = eh * 60 + em;
         const nowMin = now.getHours() * 60 + now.getMinutes();
-        const span = Math.max(60, eMin - sMin);
-        const inClass = isToday && nowMin >= sMin && nowMin <= eMin;
-        const isLunch = inClass && nowMin >= 720 && nowMin < 780;
-        const isDoneToday = isToday && nowMin > eMin;
-        const pct = inClass ? Math.min(100, Math.max(0, (nowMin - sMin) / span * 100)) : (isDoneToday ? 100 : 0);
-        const lunchLeft = Math.max(0, (720 - sMin) / span * 100);
-        const lunchWidth = Math.max(0, 60 / span * 100);
-        const remMin = Math.max(0, eMin - nowMin);
+        const isLive = activeSun.isToday && nowMin >= startMin && nowMin <= endMin;
+        const pct = isLive ? Math.min(100, Math.max(0, Math.round(((nowMin - startMin) / (endMin - startMin)) * 100))) : 0;
+        const remMin = Math.max(0, endMin - nowMin);
+        const remTxt = remMin >= 60 ? `อีก ${Math.floor(remMin / 60)} ชม. ${remMin % 60} นาที` : `อีก ${remMin} นาที`;
+        const av = getAtt(c.code, activeSun.iso);
+        const attLbl = av === 'present' ? 'เข้าเรียน ✓' : av === 'absent' ? 'ขาดเรียน ✕' : 'เช็กชื่อคาบนี้';
+        const attCls = av === 'present' ? 'is-present' : av === 'absent' ? 'is-absent' : '';
 
-        const stateLabel = !isToday
-          ? `อา. ${date.getDate()} ${TH_MON[date.getMonth()]} ${String(date.getFullYear() + 543).slice(-2)} · อีก ${selDiff} วัน`
-          : isLunch ? 'พักกลางวัน · 12:00–13:00 น.'
-          : inClass ? (nowMin < 720 ? 'กำลังเรียนช่วงเช้า' : 'กำลังเรียนช่วงบ่าย')
-          : isDoneToday ? 'เลิกเรียนแล้ววันนี้'
-          : `วันนี้ · เริ่มเรียน ${c.start || '07:00'} น.`;
-
-        const rightMeta = inClass
-          ? `เหลือ ${Math.floor(remMin / 60)} ชม. ${remMin % 60} น.`
-          : `${c.start || '07:00'}–${c.end || '19:00'} น.`;
-
-        const segsHtml = Array.from({ length: total }, (_, idx) => {
-          const cls = idx + 1 < num ? 'done' : idx + 1 === num ? 'cur' : '';
-          return `<div class="session-seg ${cls}"></div>`;
-        }).join('');
+        const kickerLeft = isLive
+          ? `<span class="live-dot"></span>กำลังเรียนสด · ${remTxt}`
+          : activeSun.isToday
+          ? `วันอาทิตย์นี้ · ${activeSun.d.getDate()} ${TH_MON[activeSun.d.getMonth()]}`
+          : `อาทิตย์ที่ ${activeSun.d.getDate()} ${TH_MON[activeSun.d.getMonth()]} ${String(activeSun.d.getFullYear() + 543).slice(-2)}`;
 
         heroHtml = `
           <div class="hero-pass">
-            <div class="hero-eyebrow">
-              <span class="hero-live-text ${inClass ? 'is-now' : ''}">${inClass ? '<span class="live-dot"></span>' : ''}${esc(stateLabel)}</span>
-              <span class="num">ครั้งที่ ${num}/${total}</span>
+            <div class="hero-kicker">
+              <span>${kickerLeft}</span>
+              <span class="num">ครั้งที่ ${activeSun.sess.num}/${activeSun.sess.total}</span>
             </div>
-
             <div class="hero-title" data-open-course="${esc(c.code)}">${esc(c.name)}</div>
-            <div class="hero-meta num">${esc(c.code)} · ห้อง ${esc(c.room || 'สป13-302')} ${c.section ? '· ' + esc(c.section) : ''}</div>
+            <div class="hero-meta num">${esc(c.code)} · ${esc(c.start || '07:00')}–${esc(c.end || '19:00')} น. · ห้อง ${esc(c.room || 'สป13-302')}${c.section ? ' · ' + esc(c.section) : ''}</div>
 
-            <div class="session-segs" title="ความคืบหน้ารายวิชา ครั้งที่ ${num} จาก ${total}">${segsHtml}</div>
+            ${isLive ? `<div class="hero-bar-wrap">
+              <div class="hero-bar-labels num"><span>${esc(c.start || '07:00')}</span><span>${pct}% ของคาบ</span><span>${esc(c.end || '19:00')}</span></div>
+              <div class="hero-track"><div class="hero-fill" style="width:${pct}%"></div></div>
+            </div>` : ''}
 
-            <div class="time-box" data-open-course="${esc(c.code)}">
-              <div class="between" style="font-size:12px">
-                <span style="color:var(--hero-ink);font-weight:600">${isToday ? `เวลาขณะนี้ ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} น.` : 'ตารางเวลาเรียนเต็มวัน'}</span>
-                <span class="num" style="color:${inClass ? '#34D399' : 'var(--hero-sub)'};font-weight:600">${esc(rightMeta)}</span>
-              </div>
-              <div class="time-bar">
-                <div class="time-lunch" style="left:${lunchLeft}%;width:${lunchWidth}%"></div>
-                ${pct > 0 ? `<div class="time-fill ${inClass ? 'is-now' : ''}" style="width:${pct}%"></div>` : ''}
-              </div>
-              <div class="time-ticks num">
-                <span>${esc(c.start || '07:00')}</span>
-                <span>พัก 12:00–13:00</span>
-                <span>${esc(c.end || '19:00')}</span>
-              </div>
+            <div class="week-segs" title="ความคืบหน้าสัปดาห์เรียนในวิชานี้">
+              ${Array.from({ length: activeSun.sess.total }, (_, i) => {
+                const n = i + 1;
+                const cls = n < activeSun.sess.num ? 'is-done' : n === activeSun.sess.num ? 'is-cur' : '';
+                return `<div class="week-seg ${cls}"></div>`;
+              }).join('')}
             </div>
 
             <div class="hero-faculty">
-              <div class="row" style="min-width:0">
+              <div class="row" style="min-width:0;flex:1">
                 <div class="av-stack">
-                  ${ts.slice(0, 2).map(t => `<button class="av-btn" data-view-photo="${esc(t.id)}" data-view-photo-name="${esc(t.name)}" type="button" title="กดดูรูป ${esc(t.name)}"><img class="av ${ts.length > 1 ? 'av-pair' : ''}" src="${esc(getPortrait(t))}" alt="${esc(t.name)}"/></button>`).join('')}
+                  ${ts.slice(0, 3).map(t => `<button class="av-btn" style="border-radius:50%" data-view-photo="${esc(t.id)}" data-view-photo-name="${esc(t.name)}" type="button"><img class="av av-sm" src="${esc(getPortrait(t))}" alt="${esc(t.name)}"/></button>`).join('')}
                 </div>
-                <div class="ellipsis" style="font-size:13px;color:var(--hero-ink);font-weight:500">${esc(c.teacher || '-')}</div>
+                <span class="ellipsis" style="font-size:12.5px;color:var(--hero-sub)">${esc(c.teacher || 'ยังไม่ระบุอาจารย์')}</span>
               </div>
-              <button style="border:0;background:none;color:#93C5FD;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;padding:4px 0" data-open-course="${esc(c.code)}" type="button">แก้ไข</button>
+              <div class="hero-actions">
+                <button class="hero-att-btn ${attCls}" data-toggle-att="${esc(c.code)}|${esc(activeSun.iso)}" type="button">${attLbl}</button>
+                <button class="hero-att-btn is-line" data-copy-line-sun="${esc(activeSun.iso)}" type="button">LINE</button>
+              </div>
             </div>
           </div>`;
       } else if (activeSun.hol) {
         heroHtml = `
-          <div class="hero-pass is-hol-card">
-            <div class="between" style="font-size:12px;font-weight:700;color:var(--bad)">
-              <span>วันหยุด · งดการเรียนการสอน</span>
-              <span class="num">${selDiff === 0 ? 'วันนี้' : `อีก ${selDiff} วัน`}</span>
+          <div class="hero-pass is-hol">
+            <div class="hero-kicker">
+              <span style="color:var(--bad)">วันงดการเรียนการสอน</span>
+              <span class="num">${activeSun.d.getDate()} ${TH_MON[activeSun.d.getMonth()]} ${String(activeSun.d.getFullYear() + 543).slice(-2)}</span>
             </div>
-            <div class="hero-title" style="cursor:default;margin-top:10px">${esc(activeSun.hol.reason)}</div>
-            <div style="font-size:13px;color:var(--ink-2)">วันอาทิตย์ที่ ${activeSun.d.getDate()} ${TH_MON_FULL[activeSun.d.getMonth()]} ${activeSun.d.getFullYear() + 543}</div>
+            <div class="hero-title" style="cursor:default">${esc(activeSun.hol.reason)}</div>
+            <div class="between" style="margin-top:12px">
+              <span class="hero-meta" style="margin:0">ประกาศตามปฏิทินภาคพิเศษ มรภ.ธนบุรี</span>
+              <button class="hero-att-btn is-dark-line" data-copy-line-sun="${esc(activeSun.iso)}" type="button">ส่ง LINE</button>
+            </div>
           </div>`;
       } else {
         heroHtml = `
-          <div class="hero-pass is-free-card">
-            <div class="between" style="font-size:12px;font-weight:600;color:var(--ink-3)">
+          <div class="hero-pass is-hol">
+            <div class="hero-kicker">
               <span>ไม่มีคาบเรียน</span>
-              <span class="num">${selDiff === 0 ? 'วันนี้' : `อีก ${selDiff} วัน`}</span>
+              <span class="num">${activeSun.d.getDate()} ${TH_MON[activeSun.d.getMonth()]} ${String(activeSun.d.getFullYear() + 543).slice(-2)}</span>
             </div>
-            <div class="hero-title" style="cursor:default;margin-top:10px">วันอาทิตย์ที่ ${activeSun.d.getDate()} ${TH_MON_FULL[activeSun.d.getMonth()]}</div>
-            <div style="font-size:13px;color:var(--ink-2)">วันพักระหว่างภาคเรียน หรือรอประกาศตารางเรียนเพิ่มเติม</div>
+            <div class="hero-title" style="cursor:default">วันอาทิตย์ว่าง — พักผ่อนหรือทบทวนวิชา</div>
+            <div class="hero-meta">แตะวันอาทิตย์อื่นด้านล่างเพื่อดูตารางล่วงหน้า</div>
           </div>`;
       }
 
-      // 7-Term interactive micro progress strip
       const termMiniHtml = TERMS.map(term => {
         const items = state.courses.filter(c => c.term === term);
-        const totalCr = items.reduce((a, b) => a + Number(b.cr || 0), 0);
-        const doneCr = items.filter(c => c.status === 'passed').reduce((a, b) => a + Number(b.cr || 0), 0);
-        const hasAct = items.some(c => c.status === 'active' || isWaitingGrade(c));
-        const pct = totalCr > 0 ? Math.round(doneCr / totalCr * 100) : 0;
-        const barW = pct > 0 ? pct : (hasAct ? 28 : 0);
-        const shortLabel = `${term.split('/')[0]}/${term.split('/')[1].slice(-2)}`;
-        return `<button class="tm-btn" data-jump-term="${esc(term)}" type="button" title="ภาคเรียน ${esc(term)} (${doneCr}/${totalCr} นก.)">
-          <div class="tm-bar"><div class="tm-fill ${pct === 0 && hasAct ? 'has-act' : ''}" style="width:${barW}%"></div></div>
-          <div class="tm-lbl num">${esc(shortLabel)}</div>
+        const crAll = items.reduce((a, b) => a + Number(b.cr || 0), 0);
+        const crOk = items.filter(c => c.status === 'passed').reduce((a, b) => a + Number(b.cr || 0), 0);
+        const w = crAll ? Math.round((crOk / crAll) * 100) : 0;
+        const shortT = term.replace('/25', '/');
+        return `<button class="tmini" data-jump-term="${esc(term)}" type="button" title="ภาคเรียน ${esc(term)} (${crOk}/${crAll} นก.)">
+          <div class="tmini-lbl num">${esc(shortT)}</div>
+          <div class="tmini-bar"><div class="tmini-fill" style="width:${w}%"></div></div>
         </button>`;
       }).join('');
 
       const activeAndWait = state.courses.filter(c => isWaitingGrade(c) || c.status === 'active');
+      const riskCourses = state.courses
+        .map(c => ({ c, att: attSummary(c) }))
+        .filter(x => x.att && (x.att.danger || x.att.warn));
+      const allTasks = getAllTasks();
+      const pendingCount = allTasks.filter(t => !t.done).length;
+      const doneCount = allTasks.length - pendingCount;
+      const defaultTaskCourse = activeSun.sess?.course.code || activeAndWait[0]?.code || '5105302';
 
       $('view-overview').innerHTML = `
         <div class="page-head">
@@ -1343,9 +1863,15 @@
             <h1 class="page-title">${TH_DAY[now.getDay()]}ที่ ${now.getDate()} ${TH_MON_FULL[now.getMonth()]}</h1>
             <div class="page-sub">ปีการศึกษา 2569 · พ.ศ. ${now.getFullYear() + 543}</div>
           </div>
+          <button class="btn btn-sm" data-open-sim type="button">จำลอง GPAX</button>
         </div>
 
         ${heroHtml}
+
+        ${riskCourses.length ? `<div class="risk-banner">
+          <div class="ellipsis">เตือนเช็กชื่อ: ${riskCourses.map(x => `${esc(x.c.code)} ขาด ${x.att.absent}/${x.att.total}`).join(', ')}</div>
+          <button style="border:0;background:none;color:var(--bad);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;padding:0" data-tab-jump="schedule" type="button">ดูตาราง ›</button>
+        </div>` : ''}
 
         <div class="sun-head">
           <span>ปฏิทิน 6 วันอาทิตย์ข้างหน้า (แตะเพื่อดูคาบ)</span>
@@ -1386,19 +1912,56 @@
         <div class="term-mini-grid" aria-label="ความคืบหน้า 7 ภาคเรียน">${termMiniHtml}</div>
 
         <div class="sec-head">
+          <h2>งานค้าง / นัดสอบ</h2>
+          <div class="row" style="gap:6px">
+            ${pendingCount ? `<button class="sec-act-btn" data-copy-line-tasks type="button">ส่ง LINE</button>` : ''}
+            ${doneCount ? `<button class="sec-act-btn is-muted" data-clear-done-tasks type="button">ล้างที่เสร็จ (${doneCount})</button>` : ''}
+            <span class="sec-meta">${pendingCount} ค้าง</span>
+          </div>
+        </div>
+        <form class="task-form" data-quick-task-form>
+          <div class="task-form-top">
+            <select name="code" class="task-select" aria-label="เลือกรายวิชา">
+              ${state.courses.filter(c => c.term === '1/2569' || c.term === '2/2569' || c.status === 'active').map(c =>
+                `<option value="${esc(c.code)}" ${c.code === defaultTaskCourse ? 'selected' : ''}>${esc(c.code)} ${esc(c.name)}</option>`
+              ).join('')}
+            </select>
+            <input name="due" class="task-input" placeholder="กำหนดส่ง" maxlength="24" />
+          </div>
+          <input name="text" class="task-input" placeholder="เพิ่มงานค้าง, รายงาน หรือวันสอบย่อย..." maxlength="140" />
+          <button class="btn btn-primary btn-sm" style="height:38px" type="submit">เพิ่ม</button>
+        </form>
+        <div class="flat-list">
+          ${allTasks.length ? allTasks.map(tk => `
+            <div class="task-row">
+              <button class="task-chk ${tk.done ? 'done' : ''}" data-toggle-task="${esc(tk.code)}|${esc(tk.id)}" type="button" aria-label="สลับสถานะงาน">${tk.done ? '✓' : ''}</button>
+              <div style="min-width:0;flex:1;cursor:pointer" data-open-course="${esc(tk.code)}">
+                <div class="task-txt ${tk.done ? 'done' : ''}">${esc(tk.text)}</div>
+                <div class="task-meta ellipsis num">${esc(tk.code)} ${esc(tk.courseName)}${tk.due ? ' · ส่ง ' + esc(tk.due) : ''}</div>
+              </div>
+              <button class="task-del" data-del-task="${esc(tk.code)}|${esc(tk.id)}" type="button" aria-label="ลบงาน">×</button>
+            </div>
+          `).join('') : `<div style="padding:12px 0;color:var(--ink-3);font-size:13px">ยังไม่มีงานค้าง — จดการบ้านหรือวันสอบย่อยไว้เตือนตัวเองได้เลย</div>`}
+        </div>
+
+        <div class="sec-head">
           <h2>รายวิชาที่กำลังเรียนและรอเกรด</h2>
           <span class="sec-meta">${activeAndWait.length} วิชา</span>
         </div>
         <div class="flat-list">
           ${activeAndWait.length ? activeAndWait.map(c => {
-            const st = statusMeta(c), t = resolveTeachers(c)[0];
+            const st = statusMeta(c), t = resolveTeachers(c)[0], att = attSummary(c), due = gradeDueInfo(c);
             return `<div class="flat-row" data-open-course="${esc(c.code)}">
               ${t ? `<button class="av-btn" data-view-photo="${esc(t.id)}" data-view-photo-name="${esc(t.name)}" type="button"><img class="av" src="${esc(getPortrait(t))}" alt="${esc(t.name)}"/></button>` : ''}
               <div style="min-width:0;flex:1">
                 <div class="ellipsis" style="font-size:15px;font-weight:600">${esc(c.name)}</div>
                 <div class="ellipsis" style="font-size:12.5px;color:var(--ink-2);margin-top:2px">
-                  <span class="num">${esc(c.code)}</span> · <span class="${st.cls}" style="font-weight:600">${esc(st.text)}</span>
+                  <span class="num">${esc(c.code)}</span> · <span class="${st.cls}" style="font-weight:600">${esc(st.text)}</span>${att?.danger ? ' · <span class="st-bad">ขาดเกิน 20%</span>' : ''}
                 </div>
+                ${due ? `<div class="due-line ${due.overdue ? 'is-over' : ''}">
+                  <span class="ellipsis num">${esc(due.label)}</span>
+                  <a class="reg-link" href="${REG_URL}" target="_blank" rel="noopener noreferrer">เช็กเกรด ↗</a>
+                </div>` : ''}
               </div>
               <span style="color:var(--ink-3);font-size:16px">›</span>
             </div>`;
@@ -1406,40 +1969,39 @@
         </div>`;
     }
 
-    /* ============================================================
-       2. SCHEDULE ("ตารางเรียน") — Left Time Rail + Interactive Date Stamps
-    ============================================================ */
     function renderSchedule() {
-      const now = new Date(), today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(), todayIso = dateKey(now);
-      const holSet = new Set(HOLIDAYS.map(h => h.iso));
+      const now = new Date(), today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const todayIso = dateKey(now);
       const sched = state.courses.filter(c => c.term === state.scheduleTerm && (c.days || c.start || c.teacher || c.room));
-      const nextHol = HOLIDAYS.map(h => ({ ...h, diff: diffDays(h.iso) })).filter(h => h.diff !== null && h.diff >= 0).sort((a, b) => a.diff - b.diff)[0];
 
       $('view-schedule').innerHTML = `
         <div class="page-head">
           <div>
-            <h1 class="page-title">ตารางเรียน</h1>
-            <div class="page-sub">ภาคพิเศษวันอาทิตย์ · ห้อง สป13-302</div>
+            <h1 class="page-title">ตารางเรียนวันอาทิตย์</h1>
+            <div class="page-sub">รุ่น สป69/16 (31 คน) · ห้อง สป13-302 · พัก 12:00–13:00 น.</div>
           </div>
-          <button class="btn btn-primary btn-sm" data-export-png type="button">เซฟ PNG</button>
+          <div class="row" style="gap:6px;flex-wrap:wrap">
+            <button class="btn btn-sm" data-copy-line-term type="button">ส่ง LINE</button>
+            <button class="btn btn-sm" data-export-ics type="button">+ ปฏิทิน</button>
+            <button class="btn btn-primary btn-sm" data-export-png type="button">เซฟ PNG</button>
+          </div>
         </div>
 
-        <div class="tab-strip">
-          ${TERMS.map(t => `<button class="utab num ${state.scheduleTerm === t ? 'active' : ''}" data-set-sched-term="${esc(t)}" type="button">${esc(t)}</button>`).join('')}
+        <div class="tab-rail">
+          ${TERMS.map(t => `<button class="rail-btn num ${state.scheduleTerm === t ? 'active' : ''}" data-set-sched="${esc(t)}" type="button">${esc(t)}</button>`).join('')}
         </div>
-
-        ${nextHol ? `<div class="hol-banner">
-          <div style="min-width:0">
-            <div style="font-weight:700;color:var(--bad)">${nextHol.diff === 0 ? 'วันนี้วันหยุด · งดการเรียนการสอน' : `วันหยุดถัดไป ${esc(nextHol.date)}`}</div>
-            <div class="ellipsis" style="color:var(--ink-2);margin-top:1px">${esc(nextHol.reason)}</div>
-          </div>
-          <span class="num" style="color:var(--bad);font-weight:700;white-space:nowrap">${nextHol.diff === 0 ? 'วันนี้' : `อีก ${nextHol.diff} วัน`}</span>
-        </div>` : ''}
 
         <div>
           ${sched.length ? sched.map(c => {
-            const ts = resolveTeachers(c), st = statusMeta(c), dates = parseCourseDates(c);
+            const ts = resolveTeachers(c), st = statusMeta(c), dates = parseCourseDates(c), att = attSummary(c, dates), due = gradeDueInfo(c);
+            const openTasks = getCourseTasks(c.code).filter(t => !t.done).length;
             const railCls = c.status === 'passed' ? 'is-passed' : isWaitingGrade(c) ? 'is-wait' : c.status === 'active' ? 'is-active' : '';
+            const attText = !att ? ''
+              : att.danger ? `ขาด ${att.absent}/${att.total} ครั้ง · เสี่ยงหมดสิทธิ์สอบ (${att.attendPct}%)`
+              : att.warn ? `เข้า ${att.present} · ขาด ${att.absent}/${att.total} (ห้ามขาดเพิ่ม)`
+              : (att.present > 0 || att.absent > 0) ? `เช็กชื่อแล้ว ${att.present}/${att.total} ครั้ง (ขาดได้อีก ${att.maxAbsent - att.absent} ครั้ง)`
+              : `แตะวันที่เพื่อเช็กชื่อ · ขาดได้สูงสุด ${att.maxAbsent} ครั้ง`;
+
             return `<div class="agenda-item ${railCls}">
               <div class="agenda-rail num">
                 <span>${esc(c.start || '07:00')}</span>
@@ -1457,209 +2019,306 @@
                     <div style="font-size:16.5px;font-weight:700;line-height:1.3">${esc(c.name)}</div>
                     <div style="font-size:13px;color:var(--ink-2);margin-top:3px">${esc(c.teacher || 'ยังไม่ระบุอาจารย์')}</div>
                   </div>
-                  <div class="row" style="gap:6px;flex-shrink:0">
-                    ${ts.slice(0, 2).map(t => `<button class="av-btn" style="border-radius:12px" data-view-photo="${esc(t.id)}" data-view-photo-name="${esc(t.name)}" type="button" title="กดดูรูป ${esc(t.name)}"><img class="av av-lg" src="${esc(getPortrait(t))}" alt="${esc(t.name)}"/></button>`).join('')}
+                  <div class="${ts.length > 2 ? 'av-stack' : 'row'}" style="gap:${ts.length > 2 ? '0' : '6px'};flex-shrink:0">
+                    ${ts.slice(0, 3).map(t => `<button class="av-btn" style="border-radius:${ts.length > 2 ? '50%' : '12px'}" data-view-photo="${esc(t.id)}" data-view-photo-name="${esc(t.name)}" type="button" title="กดดูรูป ${esc(t.name)}"><img class="av ${ts.length > 2 ? 'av-tri' : 'av-lg'}" src="${esc(getPortrait(t))}" alt="${esc(t.name)}"/></button>`).join('')}
                   </div>
                 </div>
 
-                <div class="date-stamps" data-open-course="${esc(c.code)}" style="cursor:pointer">
+                ${due ? `<div class="due-line ${due.overdue ? 'is-over' : ''}" style="margin-top:8px">
+                  <span class="ellipsis num">${esc(due.label)}</span>
+                  <a class="reg-link" href="${REG_URL}" target="_blank" rel="noopener noreferrer">เช็กเกรด ↗</a>
+                </div>` : ''}
+
+                <div class="date-stamps">
                   ${dates.length ? dates.map(d => {
-                    const iso = dateKey(d), isHol = holSet.has(iso), isToday = iso === todayIso, isPast = d.getTime() < today0;
-                    const cls = isToday ? 'today' : isHol ? 'hol' : isPast ? 'past' : '';
-                    return `<span class="stamp num ${cls}">${d.getDate()} ${TH_MON[d.getMonth()]}${isHol ? ' (หยุด)' : ''}</span>`;
-                  }).join('') : `<span class="stamp">${esc(c.days || 'รอประกาศวันเรียน')}</span>`}
+                    const iso = dateKey(d), av = getAtt(c.code, iso), isToday = iso === todayIso, isPast = d.getTime() < today0;
+                    const cls = av === 'present' ? 'is-present' : av === 'absent' ? 'is-absent' : isToday ? 'today' : isPast ? 'past' : '';
+                    const mark = av === 'present' ? ' ✓' : av === 'absent' ? ' ✕' : '';
+                    return `<button class="stamp-btn num ${cls}" data-toggle-att="${esc(c.code)}|${esc(iso)}" type="button" title="แตะเพื่อสลับ เข้าเรียน / ขาดเรียน">${d.getDate()} ${TH_MON[d.getMonth()]}${mark}</button>`;
+                  }).join('') : `<button class="stamp-btn" data-open-course="${esc(c.code)}" type="button">${esc(c.days || 'รอประกาศวันเรียน')}</button>`}
                 </div>
+                ${att ? `<div class="att-note ${att.danger ? 'is-danger' : att.warn ? 'is-warn' : ''}">
+                  <span>${esc(attText)}${openTasks ? ` · งานค้าง ${openTasks}` : ''}</span>
+                  <button style="border:0;background:none;color:var(--brand);font-size:12px;font-weight:600;cursor:pointer;padding:0" data-open-course="${esc(c.code)}" type="button">แก้ไข</button>
+                </div>` : ''}
               </div>
             </div>`;
           }).join('') : `<div style="padding:36px 0;text-align:center;color:var(--ink-3)">ยังไม่มีตารางเรียนในภาคเรียน ${esc(state.scheduleTerm)}</div>`}
         </div>
 
-        <details style="margin-top:20px;padding-top:14px;border-top:1px solid var(--line)">
-          <summary class="between" style="font-size:13.5px;font-weight:700;color:var(--ink-2)">
-            <span>วันหยุดและวันงดเรียนตลอดปี (${HOLIDAYS.length} วัน)</span>
-            <span style="font-size:12px;font-weight:500">แสดงทั้งหมด ▾</span>
-          </summary>
-          <div style="margin-top:10px">
-            ${HOLIDAYS.map(h => {
-              const d = diffDays(h.iso);
-              return `<div class="between" style="padding:9px 0;border-bottom:1px solid var(--line);font-size:13px">
-                <span class="num" style="width:82px;flex-shrink:0;font-weight:600;color:${d >= 0 ? 'var(--bad)' : 'var(--ink-3)'}">${esc(h.date)}</span>
-                <span style="flex:1;color:var(--ink-2)">${esc(h.reason)}</span>
-              </div>`;
-            }).join('')}
-          </div>
-        </details>`;
+        <div class="sec-head">
+          <h2>วันงดการเรียนการสอนตามประกาศ</h2>
+          <span class="sec-meta">${HOLIDAYS.length} วัน</span>
+        </div>
+        <div class="flat-list">
+          ${HOLIDAYS.map(h => `<div class="between" style="padding:11px 0;border-bottom:1px solid var(--line);font-size:13px">
+            <span class="num" style="font-weight:700;color:var(--bad);flex-shrink:0">${esc(h.date)}</span>
+            <span style="color:var(--ink-2);text-align:right">${esc(h.reason)}</span>
+          </div>`).join('')}
+        </div>
+        <div style="margin-top:12px;font-size:12px;color:var(--ink-3)">
+          หมายเหตุ: เสร็จสิ้นสอบปลายภาคของแต่ละรายวิชา อาจารย์ผู้สอนส่งผลการเรียนที่คณะ/โปรแกรมวิชา ภายใน 2 สัปดาห์
+        </div>`;
     }
 
-    /* ============================================================
-       3. STUDY PLAN ("แผน 7 เทอม" — Transcript Ledger View)
-    ============================================================ */
+    function renderSimBanner() {
+      const box = $('sim-banner-wrap');
+      if (!box) return;
+      if (!state.simMode) { box.innerHTML = ''; return; }
+      const sim = computeSimStats();
+      const sign = sim.diff > 0.004 ? '+' : '';
+      const diffColor = sim.diff > 0.004 ? '#34D399' : sim.diff < -0.004 ? '#F87171' : '#9DA4B0';
+
+      const planCrTotal = state.courses.reduce((a, c) => a + Number(c.cr || 0), 0);
+      const remainCr = Math.max(0, planCrTotal - sim.totalCr);
+      const curPts = Number(sim.simGpax) * sim.totalCr;
+      const reqAvg = remainCr > 0 ? ((state.simTarget * planCrTotal) - curPts) / remainCr : null;
+      const targetMsg = reqAvg === null
+        ? 'คำนวณครบทุกหน่วยกิตในแผนแล้ว'
+        : reqAvg <= 0
+        ? `ถึงเป้า ${state.simTarget.toFixed(2)} แล้วแน่นอน`
+        : reqAvg > 4
+        ? `เกินเกรดสูงสุด 4.00 (ต้องได้เฉลี่ย ${reqAvg.toFixed(2)} ใน ${remainCr} นก. ที่เหลือ)`
+        : `ต้องทำเกรดเฉลี่ย ${reqAvg.toFixed(2)} ในอีก ${remainCr} นก. ที่เหลือ`;
+
+      box.innerHTML = `
+        <div class="sim-bar">
+          <div class="between">
+            <div>
+              <div style="font-size:11.5px;color:var(--hero-sub);font-weight:600">โหมดจำลอง GPAX (ไม่ทับเกรดจริง)</div>
+              <div class="row" style="align-items:baseline;margin-top:3px;gap:8px">
+                <span class="num" style="font-size:26px;font-weight:800">${sim.simGpax}</span>
+                <span class="num" style="font-size:12.5px;color:var(--hero-sub)">จากจริง ${sim.realGpax}</span>
+                ${sim.count ? `<span class="num" style="font-size:12.5px;font-weight:700;color:${diffColor}">(${sign}${sim.diff.toFixed(2)})</span>` : ''}
+              </div>
+              <div style="font-size:11.5px;color:var(--hero-sub);margin-top:2px">จำลองเพิ่ม ${sim.count} วิชา · รวมคำนวณ ${sim.totalCr} นก.</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <button style="border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#fff;height:30px;padding:0 10px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer" data-sim-clear type="button">ล้างค่า</button>
+              <button style="border:0;background:#3B82F6;color:#fff;height:30px;padding:0 10px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer" data-toggle-sim type="button">ปิดโหมด</button>
+            </div>
+          </div>
+          <div class="sim-target">
+            <div class="sim-trow">
+              <span style="font-size:11.5px;color:var(--hero-sub);font-weight:600">เป้า GPAX จบหลักสูตร</span>
+              <div class="sim-tbtns">
+                ${[3.0, 3.25, 3.5, 3.75].map(v => `<button class="sim-tbtn num ${state.simTarget === v ? 'active' : ''}" data-sim-target="${v}" type="button">${v.toFixed(2)}</button>`).join('')}
+              </div>
+            </div>
+            <div class="num" style="font-size:12px;margin-top:6px;color:${reqAvg !== null && reqAvg > 4 ? '#FCA5A5' : '#93C5FD'};font-weight:600">${esc(targetMsg)}</div>
+          </div>
+        </div>`;
+    }
+
+    function renderPlanList() {
+      renderSimBanner();
+      const box = $('plan-list-wrap');
+      if (!box) return;
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.courses.filter(c => {
+        if (state.planTerm !== 'ALL' && c.term !== state.planTerm) return false;
+        if (state.planStatus === 'waiting') {
+          if (!isWaitingGrade(c)) return false;
+        } else if (state.planStatus !== 'ALL') {
+          if (c.status !== state.planStatus) return false;
+        }
+        if (q) {
+          const hay = `${c.code} ${c.name} ${c.teacher} ${c.room}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const countEl = $('plan-count');
+      if (countEl) countEl.textContent = `แสดง ${filtered.length} จาก ${state.courses.length} วิชา`;
+
+      if (!filtered.length) {
+        box.innerHTML = `<div style="padding:36px 0;text-align:center;color:var(--ink-3)">ไม่พบรายวิชาที่ตรงกับเงื่อนไข</div>`;
+        return;
+      }
+
+      const byTerm = new Map();
+      for (const c of filtered) {
+        if (!byTerm.has(c.term)) byTerm.set(c.term, []);
+        byTerm.get(c.term).push(c);
+      }
+
+      let html = '';
+      for (const [term, list] of byTerm.entries()) {
+        const crSum = list.reduce((a, b) => a + Number(b.cr || 0), 0);
+        html += `<div class="sec-head" style="margin-top:16px"><h2>ภาคเรียนที่ ${esc(term)}</h2><span class="sec-meta num">${list.length} วิชา · ${crSum} นก.</span></div>`;
+        html += list.map(c => {
+          const st = statusMeta(c);
+          const isRealGraded = c.status === 'passed' && Boolean(c.grade);
+          const simG = state.simGrades[c.code] || '';
+          const rightVal = isRealGraded ? c.grade : (state.simMode && simG ? simG : '—');
+          const rightColor = isRealGraded ? 'var(--ok)' : (state.simMode && simG ? 'var(--brand)' : 'var(--ink-3)');
+
+          return `<div class="plan-row" style="flex-direction:column;align-items:stretch;gap:0" ${state.simMode && !isRealGraded ? '' : `data-open-course="${esc(c.code)}"`}>
+            <div class="between" style="align-items:center" data-open-course="${esc(c.code)}">
+              <div style="min-width:0;flex:1">
+                <div class="ellipsis" style="font-size:15px;font-weight:600">${esc(c.name)}</div>
+                <div style="font-size:12.5px;color:var(--ink-2);margin-top:2px">
+                  <span class="num">${esc(c.code)}</span> · <span class="num">${c.cr} นก. (${esc(c.hours)})</span> · <span class="${st.cls}" style="font-weight:600">${esc(st.text)}</span>
+                </div>
+              </div>
+              <div class="grade-big num" style="color:${rightColor}">${esc(rightVal)}</div>
+            </div>
+            ${state.simMode && !isRealGraded ? `<div class="sim-grade-strip">
+              ${GRADES.map(g => `<button class="sim-gbtn num ${simG === g ? 'active' : ''}" data-sim-grade="${esc(c.code)}|${g}" type="button">${g}</button>`).join('')}
+            </div>` : ''}
+          </div>`;
+        }).join('');
+      }
+      box.innerHTML = html;
+    }
+
     function renderPlan() {
-      const trCr = TRANSFERRED.reduce((a, b) => a + b.cr, 0);
+      const trCr = TRANSFERRED.reduce((s, x) => s + x.cr, 0);
       $('view-plan').innerHTML = `
         <div class="page-head">
           <div>
-            <h1 class="page-title">แผน 7 เทอม</h1>
-            <div class="page-sub">ลงทะเบียน ${state.courses.length} วิชา (71 นก.) · เทียบโอน ${TRANSFERRED.length} วิชา (${trCr} นก.)</div>
+            <h1 class="page-title">แผนการเรียน 7 เทอม</h1>
+            <div class="page-sub" id="plan-count">ทั้งหมด ${state.courses.length} รายวิชา</div>
           </div>
+          <button class="btn btn-sm ${state.simMode ? 'btn-primary' : ''}" data-toggle-sim type="button">${state.simMode ? 'ปิดจำลอง' : 'จำลอง GPAX'}</button>
         </div>
 
-        <input id="course-search-input" class="search-bar" type="search" placeholder="ค้นหารหัสวิชา ชื่อวิชา หรืออาจารย์..." value="${esc(state.search)}" />
+        <div id="sim-banner-wrap"></div>
 
-        <div class="filter-row">
-          ${[['ALL','ทั้งหมด'],['active','กำลังเรียน/รอเกรด'],['passed','ผ่านแล้ว'],['idle','ยังไม่เรียน'],['failed','ไม่ผ่าน/W']].map(([v, l]) =>
-            `<button class="ftag ${state.planStatus === v ? 'active' : ''}" data-set-status="${v}" type="button">${l}</button>`
+        <input id="plan-search" class="search-input" type="search" placeholder="ค้นหารหัสวิชา ชื่อวิชา หรืออาจารย์..." value="${esc(state.search)}" />
+
+        <div class="tab-rail">
+          ${['ALL', ...TERMS].map(t => `<button class="rail-btn num ${state.planTerm === t ? 'active' : ''}" data-set-term="${esc(t)}" type="button">${t === 'ALL' ? 'ทุกเทอม' : esc(t)}</button>`).join('')}
+        </div>
+
+        <div class="filter-pills">
+          ${[['ALL','ทั้งหมด'],['active','กำลังเรียน'],['waiting','รอเกรดออก'],['passed','ผ่านแล้ว'],['idle','ยังไม่เรียน'],['failed','ไม่ผ่าน/W']].map(([v, l]) =>
+            `<button class="fpill ${state.planStatus === v ? 'active' : ''}" data-set-status="${v}" type="button">${l}</button>`
           ).join('')}
         </div>
 
-        <div class="tab-strip" style="margin-top:4px;margin-bottom:8px">
-          ${['ALL', ...TERMS].map(t => `<button class="utab num ${state.planTerm === t ? 'active' : ''}" data-set-term="${esc(t)}" type="button">${t === 'ALL' ? 'ทุกเทอม' : esc(t)}</button>`).join('')}
-        </div>
+        <div id="plan-list-wrap"></div>
 
-        <div id="plan-results"></div>
-
-        <details style="margin-top:24px;padding-top:14px;border-top:1px solid var(--line)">
+        <details style="margin-top:24px;border-top:1px solid var(--line);padding-top:14px">
           <summary class="between" style="font-size:13.5px;font-weight:700;color:var(--ink-2)">
-            <span>รายวิชาเทียบโอนแล้ว (${TRANSFERRED.length} วิชา · ${trCr} นก.)</span>
-            <span style="font-size:12px;font-weight:500">แสดงทั้งหมด ▾</span>
+            <span>รายวิชาเทียบโอนแล้ว (${TRANSFERRED.length} วิชา · ${trCr} หน่วยกิต)</span>
+            <span style="color:var(--ink-3)">แตะเพื่อเปิด ▾</span>
           </summary>
           <div style="margin-top:8px">
-            ${TRANSFERRED.map(i => `<div class="between" style="padding:9px 0;border-bottom:1px solid var(--line);font-size:13px">
-              <div class="ellipsis"><span class="num" style="color:var(--ink-3);margin-right:8px">${esc(i.code)}</span>${esc(i.name)}</div>
-              <span class="num" style="color:var(--ink-2);flex-shrink:0">${i.cr} นก.</span>
+            ${TRANSFERRED.map(item => `<div class="between" style="padding:8px 0;border-bottom:1px solid var(--line);font-size:13px">
+              <div class="ellipsis"><span class="num" style="color:var(--ink-3);margin-right:8px">${esc(item.code)}</span>${esc(item.name)}</div>
+              <span class="num" style="color:var(--ink-3);flex-shrink:0">${item.cr} นก.</span>
             </div>`).join('')}
           </div>
         </details>`;
 
-      renderPlanResults();
-      $('course-search-input').addEventListener('input', e => { state.search = e.target.value; renderPlanResults(); });
-    }
-
-    function renderPlanResults() {
-      const q = state.search.trim().toLowerCase();
-      const filtered = state.courses.filter(c => {
-        const wait = isWaitingGrade(c);
-        const matchSt = state.planStatus === 'ALL'
-          || (state.planStatus === 'active' ? (c.status === 'active' || wait)
-            : state.planStatus === 'idle' ? (c.status === 'idle' && !wait)
-            : c.status === state.planStatus);
-        return (state.planTerm === 'ALL' || c.term === state.planTerm)
-          && matchSt
-          && (!q || `${c.code} ${c.name} ${c.teacher} ${c.room}`.toLowerCase().includes(q));
-      });
-
-      if (!filtered.length) {
-        $('plan-results').innerHTML = `<div style="padding:36px 0;text-align:center;color:var(--ink-3)">ไม่พบรายวิชาที่ตรงกับเงื่อนไข</div>`;
-        return;
+      const inp = $('plan-search');
+      if (inp) {
+        inp.addEventListener('input', e => {
+          state.search = e.target.value;
+          renderPlanList();
+        });
       }
-
-      const terms = TERMS.filter(t => filtered.some(c => c.term === t));
-      $('plan-results').innerHTML = terms.map(term => {
-        const items = filtered.filter(c => c.term === term);
-        const cr = items.reduce((a, b) => a + Number(b.cr || 0), 0);
-        return `
-          <div class="sec-head" style="margin-top:20px">
-            <h2 class="num">ภาคเรียนที่ ${esc(term)}</h2>
-            <span class="sec-meta num">${items.length} วิชา · ${cr} นก.</span>
-          </div>
-          <div class="flat-list">
-            ${items.map(c => {
-              const st = statusMeta(c);
-              const rightCol = c.status === 'passed' && c.grade
-                ? `<span class="grade-big num">${esc(c.grade)}</span>`
-                : `<span class="st-txt ${st.cls}">${esc(st.text)}</span>`;
-              return `<div class="flat-row" data-open-course="${esc(c.code)}">
-                <div style="min-width:0;flex:1">
-                  <div style="font-size:15px;font-weight:600;line-height:1.35">${esc(c.name)}</div>
-                  <div class="ellipsis" style="font-size:12.5px;color:var(--ink-3);margin-top:2px">
-                    <span class="num">${esc(c.code)}</span> · ${c.cr} นก. (${esc(c.hours)})${c.teacher ? ' · ' + esc(c.teacher) : ''}
-                  </div>
-                </div>
-                ${rightCol}
-              </div>`;
-            }).join('')}
-          </div>`;
-      }).join('');
+      renderPlanList();
     }
 
-    /* ============================================================
-       4. TEACHERS ("อาจารย์" — Clean Editorial Directory + Data Tools)
-    ============================================================ */
     function renderTeachers() {
       $('view-teachers').innerHTML = `
         <div class="page-head">
           <div>
-            <h1 class="page-title">อาจารย์ผู้สอน</h1>
-            <div class="page-sub">${FACULTY.length} ท่าน · แตะที่รูปเพื่อขยายหรือเปลี่ยนรูป</div>
+            <h1 class="page-title">คณาจารย์และเครื่องมือ</h1>
+            <div class="page-sub">แตะรูปอาจารย์เพื่อดูเต็มจอหรือเปลี่ยนรูป (${FACULTY.length} ท่าน)</div>
           </div>
         </div>
 
         <div class="fac-grid">
           ${FACULTY.map(t => {
-            const asg = state.courses.filter(c => (c.teacher || '').includes(t.name));
-            return `<div class="fac-item" data-view-photo="${esc(t.id)}" data-view-photo-name="${esc(t.name)}">
+            const count = state.courses.filter(c => (c.teacher || '').includes(t.name.replace(/^(ผศ\.\s*ว่าที่ร้อยตรี\s*ดร\.|ผศ\.|อ\.\s*ดร\.|อ\.)\s*/, '').trim())).length;
+            return `<div class="fac-card" data-view-photo="${esc(t.id)}" data-view-photo-name="${esc(t.name)}">
               <img class="fac-photo" src="${esc(getPortrait(t))}" alt="${esc(t.name)}" />
               <div class="fac-name">${esc(t.name)}</div>
-              <div class="fac-sub ellipsis">${asg.length ? esc(asg.map(c => c.name).join(', ')) : esc(t.id + '.jpg')}</div>
+              <div class="fac-role ${t.advisor ? 'is-advisor' : ''}">${esc(t.advisor ? 'อาจารย์ที่ปรึกษา · สป69/16' : count ? `สอน ${count} รายวิชา · ${t.id}.jpg` : `${t.id}.jpg`)}</div>
             </div>`;
           }).join('')}
         </div>
 
-        <div class="sec-head" style="margin-top:32px">
-          <h2>จัดการข้อมูลและสำรองไฟล์</h2>
-          <span class="sec-meta">บันทึกในเครื่องอัตโนมัติ</span>
+        <div class="sec-head">
+          <h2>สำรอง / กู้คืนข้อมูล</h2>
+          <span class="sec-meta">JSON</span>
         </div>
-        <div class="flat-list">
-          <div class="flat-row between" data-export-json>
-            <div>
-              <div style="font-weight:600">สำรองข้อมูลทั้งหมด (.json)</div>
-              <div style="font-size:12.5px;color:var(--ink-3)">เกรด ตารางเรียน และรูปอาจารย์ที่อัปโหลด</div>
-            </div>
-            <span style="font-size:13px;font-weight:600;color:var(--brand)">ดาวน์โหลด</span>
+        <div style="font-size:12.5px;color:var(--ink-2);margin-bottom:10px">
+          เกรด ตารางเรียน เช็กชื่อ งานค้าง และรูปที่อัปจะอยู่ในไฟล์สำรองเดียวกัน หรือวางไฟล์ <span class="num">t1.jpg – t11.jpg</span> ข้าง <span class="num">index.html</span> บน GitHub ได้เลย
+        </div>
+        <div class="row" style="flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" data-export-json type="button">สำรองข้อมูล (.json)</button>
+          <button class="btn btn-sm" data-import-json type="button">กู้คืนไฟล์ (.json)</button>
+          <button class="btn btn-sm" data-reset-schedule type="button">รีเซ็ตวันที่ตารางเรียน</button>
+        </div>
+
+        <div class="sec-head">
+          <h2>ไอคอนหน้าจอโฮม iPhone</h2>
+          <span class="sec-meta">512×512 PNG</span>
+        </div>
+        <div class="row" style="gap:14px">
+          <img src="${esc(appIconUrl)}" alt="ไอคอนแอป EE สป69/16" style="width:64px;height:64px;border-radius:14px;flex-shrink:0;border:1px solid var(--line)" />
+          <div style="min-width:0;flex:1">
+            <div style="font-size:13.5px;font-weight:600">เพิ่มลงหน้าจอโฮมได้ทันที</div>
+            <div style="font-size:12px;color:var(--ink-2);margin-top:2px">เปิดลิงก์ใน Safari แล้วกด แชร์ → เพิ่มไปยังหน้าจอโฮม</div>
+            <button class="btn btn-sm" data-download-icon type="button" style="margin-top:8px">ดาวน์โหลดไอคอน</button>
           </div>
-          <div class="flat-row between" data-import-json>
-            <div>
-              <div style="font-weight:600">กู้คืนข้อมูลจากไฟล์ (.json)</div>
-              <div style="font-size:12.5px;color:var(--ink-3)">นำเข้าไฟล์สำรองที่เคยบันทึกไว้</div>
-            </div>
-            <span style="font-size:13px;font-weight:600;color:var(--ink-2)">เลือกไฟล์</span>
-          </div>
-          <div class="flat-row between" data-reset-schedule-dates>
-            <div>
-              <div style="font-weight:600">รีเซ็ตวันที่ตารางเรียนเป็นค่าเริ่มต้น</div>
-              <div style="font-size:12.5px;color:var(--ink-3)">ไม่ลบเกรดและรูปอาจารย์ที่บันทึกไว้</div>
-            </div>
-            <span style="font-size:13px;font-weight:600;color:var(--ink-2)">รีเซ็ต</span>
-          </div>
-          <div class="flat-row between" data-download-icon>
-            <div>
-              <div style="font-weight:600">ไอคอนแอปหน้าจอโฮม iPhone</div>
-              <div style="font-size:12.5px;color:var(--ink-3)">ไฟล์ PNG ขนาด 512×512 พิกเซล</div>
-            </div>
-            <span style="font-size:13px;font-weight:600;color:var(--ink-2)">บันทึก PNG</span>
-          </div>
+        </div>
+
+        <div class="sec-head">
+          <h2>ลิงก์ด่วน มรภ.ธนบุรี</h2>
+          <span class="sec-meta">reg.dru.ac.th</span>
+        </div>
+        <div class="row" style="flex-wrap:wrap">
+          <a class="btn btn-sm" style="text-decoration:none" href="${REG_URL}" target="_blank" rel="noopener noreferrer">ระบบทะเบียน / เช็กเกรด ↗</a>
         </div>`;
     }
 
-    /* ============================================================
-       MODALS: Course Editor Sheet & Full-Size Faculty Photo Lightbox
-    ============================================================ */
+    function renderModalTaskList(code) {
+      const box = $('modal-task-list');
+      if (!box) return;
+      const list = getCourseTasks(code);
+      box.innerHTML = list.length ? list.map(tk => `
+        <div class="task-row" style="padding:8px 0">
+          <button class="task-chk ${tk.done ? 'done' : ''}" data-toggle-task="${esc(code)}|${esc(tk.id)}" type="button" aria-label="สลับสถานะงาน">${tk.done ? '✓' : ''}</button>
+          <div style="min-width:0;flex:1">
+            <div class="task-txt ${tk.done ? 'done' : ''}" style="font-size:13.5px">${esc(tk.text)}</div>
+            ${tk.due ? `<div class="task-meta">ส่ง ${esc(tk.due)}</div>` : ''}
+          </div>
+          <button class="task-del" data-del-task="${esc(code)}|${esc(tk.id)}" type="button" aria-label="ลบงาน">×</button>
+        </div>
+      `).join('') : `<div style="font-size:12px;color:var(--ink-3);padding:6px 0">ยังไม่มีงานค้างในวิชานี้</div>`;
+    }
+
     function openCourseModal(code) {
-      const c = state.courses.find(x => x.code === code); if (!c) return;
+      const c = state.courses.find(x => x.code === code);
+      if (!c) return;
       state.editingCourseCode = code;
       state.viewingTeacherId = null;
+      const dates = parseCourseDates(c), due = gradeDueInfo(c);
       const bd = $('modal-backdrop');
-      bd.classList.remove('is-center', 'hidden');
+      bd.classList.remove('is-center');
+      bd.classList.remove('hidden');
       bd.innerHTML = `
         <div class="sheet">
-          <div class="sheet-handle" aria-hidden="true"></div>
-          <div class="between" style="padding-bottom:14px;border-bottom:1px solid var(--line)">
+          <div class="sheet-handle"></div>
+          <div class="between" style="align-items:flex-start">
             <div style="min-width:0">
               <div class="num" style="font-size:12px;font-weight:700;color:var(--brand)">${esc(c.code)} · ภาคเรียน ${esc(c.term)}</div>
-              <div style="font-size:17px;font-weight:700;margin-top:2px">${esc(c.name)}</div>
+              <div style="font-size:17px;font-weight:700;line-height:1.3;margin-top:2px">${esc(c.name)}</div>
+              <div style="font-size:12px;color:var(--ink-3);margin-top:2px">${esc(c.cr)} หน่วยกิต (${esc(c.hours)})</div>
             </div>
             <button class="btn btn-sm" data-close-modal type="button">ปิด</button>
           </div>
+
+          ${due ? `<div class="due-line ${due.overdue ? 'is-over' : ''}" style="margin-top:12px;padding:9px 12px;background:var(--tone);border-radius:9px">
+            <span class="ellipsis num">${esc(due.label)}</span>
+            <a class="reg-link" href="${REG_URL}" target="_blank" rel="noopener noreferrer">เช็กเกรด ↗</a>
+          </div>` : ''}
 
           <div class="field">
             <label>สถานะรายวิชา</label>
@@ -1673,166 +2332,346 @@
           <div class="field">
             <label>ผลการเรียน (คำนวณ GPAX อัตโนมัติ)</label>
             <div class="g4">
-              ${Object.keys(GRADE_POINTS).map(g =>
-                `<button class="opt num ${c.grade === g ? 'active' : ''}" data-pick-grade="${g}" type="button">${g}</button>`
-              ).join('')}
+              ${GRADES.map(g => `<button class="opt num ${c.grade === g ? 'active' : ''}" data-pick-grade="${g}" type="button">${g}</button>`).join('')}
             </div>
           </div>
 
-          <div class="field"><label for="f-days">วันอาทิตย์ที่เรียน</label><input id="f-days" value="${esc(c.days)}" placeholder="เช่น 15, 22, 29 พ.ย. 69 / 13, 20, 27 ธ.ค. 69" /></div>
-          <div class="g2">
-            <div class="field"><label for="f-start">เวลาเริ่ม</label><input id="f-start" class="num" value="${esc(c.start)}" placeholder="07:00" /></div>
-            <div class="field"><label for="f-end">เวลาเลิก</label><input id="f-end" class="num" value="${esc(c.end)}" placeholder="19:00" /></div>
+          ${dates.length ? `<div class="field">
+            <label>เช็กชื่อเข้าเรียนแต่ละวัน (แตะเพื่อสลับ เข้า / ขาด)</label>
+            <div class="date-stamps" style="margin-top:4px">
+              ${dates.map(d => {
+                const iso = dateKey(d), av = getAtt(c.code, iso);
+                const cls = av === 'present' ? 'is-present' : av === 'absent' ? 'is-absent' : '';
+                const mark = av === 'present' ? ' ✓' : av === 'absent' ? ' ✕' : '';
+                return `<button class="stamp-btn num ${cls}" data-toggle-att="${esc(c.code)}|${esc(iso)}" type="button">${d.getDate()} ${TH_MON[d.getMonth()]}${mark}</button>`;
+              }).join('')}
+            </div>
+          </div>` : ''}
+
+          <div class="field">
+            <label>งานค้าง / วันสอบย่อยในวิชานี้</label>
+            <form class="task-form" style="margin:6px 0 4px" data-modal-task-form="${esc(c.code)}">
+              <input name="text" class="task-input" style="grid-column:1 / -1" placeholder="ชื่องาน / สอบย่อย..." maxlength="140" />
+              <input name="due" class="task-input" placeholder="กำหนดส่ง (เช่น 20 ธ.ค.)" maxlength="24" />
+              <button class="btn btn-primary btn-sm" style="height:38px" type="submit">เพิ่ม</button>
+            </form>
+            <div id="modal-task-list"></div>
           </div>
-          <div class="g2">
-            <div class="field"><label for="f-room">ห้องเรียน</label><input id="f-room" value="${esc(c.room)}" placeholder="สป13-302" /></div>
-            <div class="field"><label for="f-section">หมู่เรียน</label><input id="f-section" value="${esc(c.section)}" placeholder="หมู่ 30" /></div>
+
+          <div class="field">
+            <label for="f-days">วันอาทิตย์ที่เรียน</label>
+            <input id="f-days" class="finput" type="text" value="${esc(c.days)}" placeholder="เช่น 15, 22, 29 พ.ย. 69 / 13, 20, 27 ธ.ค. 69" />
           </div>
-          <div class="field"><label for="f-teacher">อาจารย์ผู้สอน</label><input id="f-teacher" list="fac-dl" value="${esc(c.teacher)}" /></div>
-          <div class="field"><label for="f-note">หมายเหตุ</label><input id="f-note" value="${esc(c.note)}" /></div>
-          <datalist id="fac-dl">${FACULTY.map(t => `<option value="${esc(t.name)}"></option>`).join('')}</datalist>
+          <div class="g2 field">
+            <div><label for="f-start">เวลาเริ่ม</label><input id="f-start" class="finput num" type="text" value="${esc(c.start)}" placeholder="07:00" /></div>
+            <div><label for="f-end">เวลาเลิก</label><input id="f-end" class="finput num" type="text" value="${esc(c.end)}" placeholder="19:00" /></div>
+          </div>
+          <div class="g2 field">
+            <div><label for="f-room">ห้องเรียน</label><input id="f-room" class="finput" type="text" value="${esc(c.room)}" placeholder="สป13-302" /></div>
+            <div><label for="f-sec">หมู่เรียน</label><input id="f-sec" class="finput" type="text" value="${esc(c.section)}" placeholder="หมู่ 30" /></div>
+          </div>
+          <div class="field">
+            <label for="f-teacher">อาจารย์ผู้สอน</label>
+            <input id="f-teacher" class="finput" type="text" list="fac-dl" value="${esc(c.teacher)}" placeholder="ระบุชื่ออาจารย์ (คั่นด้วยจุลภาคหากสอนร่วม)" />
+            <datalist id="fac-dl">${FACULTY.map(t => `<option value="${esc(t.name)}"></option>`).join('')}</datalist>
+          </div>
+          <div class="field">
+            <label for="f-note">หมายเหตุ</label>
+            <input id="f-note" class="finput" type="text" value="${esc(c.note)}" placeholder="เช่น กำลังส่งเกรด / สอบปลายภาค" />
+          </div>
 
           <div class="g2" style="margin-top:20px">
             <button class="btn" data-close-modal type="button">ยกเลิก</button>
             <button class="btn btn-primary" data-save-course type="button">บันทึกข้อมูล</button>
           </div>
         </div>`;
+      renderModalTaskList(code);
     }
 
     function openPhotoModal(id, fallbackName) {
+      const t = FACULTY.find(x => x.id === id) || { id: id || 'custom', name: fallbackName || 'อาจารย์ผู้สอน', role: 'อาจารย์ผู้สอน' };
+      const canEdit = /^t([1-9]|1[01])$/.test(t.id);
       state.editingCourseCode = null;
-      const t = FACULTY.find(f => f.id === id) || { id: id || 'custom_t', name: fallbackName || 'อาจารย์ผู้สอน' };
       state.viewingTeacherId = t.id;
-      const can = !t.id.startsWith('custom_');
-      const courses = state.courses.filter(c => (c.teacher || '').includes(t.name));
+      const core = t.name.replace(/^(ผศ\.\s*ว่าที่ร้อยตรี\s*ดร\.|ผศ\.|อ\.\s*ดร\.|อ\.)\s*/, '').trim();
+      const courses = state.courses.filter(c => (c.teacher || '').includes(core));
       const bd = $('modal-backdrop');
       bd.classList.add('is-center');
       bd.classList.remove('hidden');
       bd.innerHTML = `
         <div class="lightbox">
-          <img class="lightbox-img" src="${esc(getPortrait(t))}" alt="${esc(t.name)}" />
-          <div class="lightbox-body">
+          <img src="${esc(getPortrait(t))}" alt="${esc(t.name)}" />
+          <div style="padding:16px">
             <div class="between" style="align-items:flex-start">
               <div style="min-width:0">
-                <div style="font-size:17px;font-weight:700;line-height:1.3">${esc(t.name)}</div>
-                <div style="font-size:12px;color:var(--ink-3);margin-top:2px">${can ? esc('ไฟล์ ' + t.id + '.jpg') : 'อาจารย์ผู้สอน'}</div>
+                <div style="font-size:16px;font-weight:700;line-height:1.3">${esc(t.name)}</div>
+                <div style="font-size:12px;color:var(--ink-3);margin-top:2px">${esc(t.role)}${canEdit ? ` · ${t.id}.jpg` : ''}</div>
               </div>
               <button class="btn btn-sm" data-close-modal type="button">ปิด</button>
             </div>
-            <div style="font-size:13px;color:var(--ink-2);margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
-              ${esc(courses.length ? courses.map(c => `${c.code} ${c.name} (${c.term})`).join(' · ') : 'หลักสูตรเทคโนโลยีไฟฟ้า สป69/16')}
-            </div>
-            ${can ? `<div class="row" style="margin-top:14px">
-              <button class="btn btn-primary" style="flex:1" data-pick-photo="${esc(t.id)}" type="button">เปลี่ยนรูปอาจารย์</button>
-              ${state.photos[t.id] ? `<button class="btn" style="color:var(--bad)" data-clear-photo="${esc(t.id)}" type="button">ลบรูป</button>` : ''}
+            ${courses.length ? `<div style="font-size:12.5px;color:var(--ink-2);margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">
+              ${courses.map(c => `<div class="ellipsis"><span class="num" style="font-weight:600">${esc(c.code)}</span> ${esc(c.name)} (${esc(c.term)})</div>`).join('')}
+            </div>` : ''}
+            ${canEdit ? `<div class="row" style="margin-top:14px">
+              <button class="btn btn-primary btn-sm" style="flex:1" data-pick-photo="${esc(t.id)}" type="button">เปลี่ยนรูปอาจารย์</button>
+              ${state.photos[t.id] ? `<button class="btn btn-sm" data-clear-photo="${esc(t.id)}" type="button">ลบรูปที่อัป</button>` : ''}
             </div>` : ''}
           </div>
         </div>`;
     }
 
-    const closeModal = () => {
+    function closeModal() {
       state.editingCourseCode = null;
       state.viewingTeacherId = null;
       $('modal-backdrop').classList.add('hidden');
-    };
+    }
 
     function saveCourse() {
-      const c = state.courses.find(x => x.code === state.editingCourseCode); if (!c) return;
-      Object.assign(c, {
-        days: clean($('f-days').value), start: clean($('f-start').value, 20), end: clean($('f-end').value, 20),
-        room: clean($('f-room').value, 40), section: clean($('f-section').value, 30),
-        teacher: clean($('f-teacher').value), note: clean($('f-note').value)
-      });
-      persist(); closeModal(); render(); showToast(`บันทึก ${c.code} แล้ว`);
+      const c = state.courses.find(x => x.code === state.editingCourseCode);
+      if (!c) return;
+      c.days = clean($('f-days')?.value, 120);
+      c.start = clean($('f-start')?.value, 10);
+      c.end = clean($('f-end')?.value, 10);
+      c.room = clean($('f-room')?.value, 40);
+      c.section = clean($('f-sec')?.value, 40);
+      c.teacher = clean($('f-teacher')?.value, 180);
+      c.note = clean($('f-note')?.value, 120);
+      persist();
+      closeModal();
+      render();
+      showToast(`บันทึก ${c.code} แล้ว`);
     }
 
     function handlePhoto(file) {
-      const id = state.pendingPhotoTeacherId; if (!file || !id) return;
+      const id = state.pendingPhotoTeacherId;
+      if (!file || !id) return;
       const fr = new FileReader();
       fr.onload = () => {
         const img = new Image();
         img.onload = () => {
-          const r = Math.min(1, 560 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
-          cv.width = Math.max(1, Math.round(img.width * r)); cv.height = Math.max(1, Math.round(img.height * r));
+          const maxSide = 520, ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
+          const cv = document.createElement('canvas');
+          cv.width = Math.max(1, Math.round(img.width * ratio));
+          cv.height = Math.max(1, Math.round(img.height * ratio));
           cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-          const url = cv.toDataURL('image/jpeg', 0.86);
-          if (isSafeImg(url)) {
-            state.photos[id] = url; persist(); render();
-            if (state.viewingTeacherId === id) openPhotoModal(id);
-            showToast('อัปเดตรูปอาจารย์แล้ว');
-          }
+          state.photos[id] = cv.toDataURL('image/jpeg', 0.85);
+          persist();
+          render();
+          if (state.viewingTeacherId === id) openPhotoModal(id);
+          showToast('อัปเดตรูปอาจารย์แล้ว');
         };
         img.src = fr.result;
       };
       fr.readAsDataURL(file);
     }
 
-    /* ============================================================
-       PNG TIMETABLE EXPORT (Editorial White Poster 1080px)
-    ============================================================ */
+    async function probePhotos() {
+      const exts = ['jpg', 'png', 'jpeg', 'webp'];
+      let changed = false;
+      await Promise.all(FACULTY.map(async t => {
+        for (const ext of exts) {
+          const url = `${t.id}.${ext}`;
+          const ok = await new Promise(res => {
+            if (imgCache.has(url)) return res(imgCache.get(url));
+            const img = new Image();
+            img.onload = () => { imgCache.set(url, true); res(true); };
+            img.onerror = () => { imgCache.set(url, false); res(false); };
+            img.src = url;
+          });
+          if (ok) { state.bundledPhotos[t.id] = url; changed = true; break; }
+        }
+      }));
+      if (changed) render();
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    function buildAppIcon() {
+      const cv = document.createElement('canvas');
+      cv.width = 512; cv.height = 512;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#111318';
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.fillStyle = '#FFFFFF';
+      roundRect(ctx, 76, 86, 360, 340, 38);
+      ctx.fill();
+      ctx.fillStyle = '#1D4ED8';
+      roundRect(ctx, 76, 86, 360, 96, 38);
+      ctx.fill();
+      ctx.fillRect(76, 146, 360, 36);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 34px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('EE · สป69/16', 256, 146);
+      ctx.fillStyle = '#111318';
+      ctx.font = '700 132px monospace';
+      ctx.fillText('69', 256, 326);
+      ctx.fillStyle = '#6B7280';
+      ctx.font = '600 26px sans-serif';
+      ctx.fillText('DRU · วันอาทิตย์', 256, 384);
+      appIconUrl = cv.toDataURL('image/png');
+      $('apple-touch-icon-link').href = appIconUrl;
+      $('favicon-link').href = appIconUrl;
+    }
+
+    function exportIcs() {
+      const term = state.scheduleTerm;
+      const items = state.courses.filter(c => c.term === term && c.days);
+      const events = [];
+      const pad = n => String(n).padStart(2, '0');
+      const fmtDt = (d, hm) => {
+        const [h, m] = String(hm || '07:00').split(':').map(Number);
+        return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(h || 7)}${pad(m || 0)}00`;
+      };
+      for (const c of items) {
+        const dates = parseCourseDates(c);
+        dates.forEach((d, idx) => {
+          events.push([
+            'BEGIN:VEVENT',
+            `UID:${c.code}-${dateKey(d)}@ee6916.dru`,
+            `DTSTART;TZID=Asia/Bangkok:${fmtDt(d, c.start || '07:00')}`,
+            `DTEND;TZID=Asia/Bangkok:${fmtDt(d, c.end || '19:00')}`,
+            `SUMMARY:${c.code} ${c.name} (${idx + 1}/${dates.length})`,
+            `LOCATION:ห้อง ${c.room || 'สป13-302'} มรภ.ธนบุรี สมุทรปราการ`,
+            `DESCRIPTION:ผู้สอน: ${c.teacher || '-'} | ${c.section || ''} | พักกลางวัน 12:00-13:00 น.`,
+            'BEGIN:VALARM', 'TRIGGER:-PT12H', 'ACTION:DISPLAY', 'DESCRIPTION:พรุ่งนี้มีเรียนวันอาทิตย์', 'END:VALARM',
+            'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:เตรียมเข้าเรียนในอีก 1 ชม.', 'END:VALARM',
+            'END:VEVENT'
+          ].join('\r\n'));
+        });
+      }
+      if (!events.length) return showToast('ไม่มีวันเรียนสำหรับส่งออกในเทอมนี้');
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//EE SP69-16//DRU//TH', 'CALSCALE:GREGORIAN',
+        'X-WR-CALNAME:ตารางเรียน EE สป69/16 (' + term + ')',
+        ...events,
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      dl(url, `ee-sp69-16-${term.replace('/', '-')}.ics`);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      showToast(`สร้างปฏิทิน ${events.length} คาบแล้ว — เปิดเพื่อเพิ่มลง Apple Calendar`);
+    }
+
     async function exportPng() {
-      const term = state.scheduleTerm, items = state.courses.filter(c => c.term === term && (c.days || c.start || c.teacher || c.room));
-      if (!items.length) return showToast('ไม่มีตารางเรียนในเทอมนี้');
-      showToast('กำลังสร้างรูป PNG...');
-      const imgs = new Map();
-      for (const c of items) for (const t of resolveTeachers(c)) {
-        const src = getPortrait(t);
-        if (!imgs.has(src)) imgs.set(src, await loadImg(src));
+      const term = state.scheduleTerm;
+      const items = state.courses.filter(c => c.term === term && (c.days || c.start || c.teacher || c.room));
+      if (!items.length) return showToast('ไม่มีรายวิชาที่มีตารางเรียนในเทอมนี้');
+      showToast('กำลังสร้างรูปตารางเรียน PNG...');
+
+      const loaded = new Map();
+      for (const c of items) {
+        for (const t of resolveTeachers(c)) {
+          const src = getPortrait(t);
+          if (!loaded.has(src)) {
+            const img = await new Promise(res => {
+              const im = new Image();
+              im.crossOrigin = 'anonymous';
+              im.onload = () => res(im);
+              im.onerror = () => res(null);
+              im.src = src;
+            });
+            loaded.set(src, img);
+          }
+        }
       }
 
-      const W = 1080, RH = 178, HH = 200, H = HH + items.length * RH + 84;
-      const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const W = 1080, rowH = 186, headH = 196, footH = 92;
+      const H = headH + items.length * rowH + footH;
+      const cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
       const ctx = cv.getContext('2d');
 
-      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#121418'; ctx.fillRect(0, 0, W, 174);
-      ctx.fillStyle = '#3B82F6'; ctx.fillRect(0, 0, W, 8);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#111318';
+      ctx.fillRect(0, 0, W, 12);
 
-      ctx.fillStyle = '#93C5FD'; ctx.font = '700 20px sans-serif';
-      ctx.fillText('เทคโนโลยีไฟฟ้า สป69/16 · มรภ.ธนบุรี (สมุทรปราการ)', 54, 62);
-      ctx.fillStyle = '#FFFFFF'; ctx.font = '700 40px sans-serif';
-      ctx.fillText(`ตารางเรียนวันอาทิตย์ · ภาคเรียนที่ ${term}`, 54, 114);
-      ctx.fillStyle = '#9CA3AF'; ctx.font = '500 20px sans-serif';
-      ctx.fillText('ห้อง สป13-302 · เวลาเรียน 07:00–19:00 น. (พักกลางวัน 12:00–13:00 น.)', 54, 148);
+      ctx.fillStyle = '#1D4ED8';
+      ctx.font = '700 22px monospace';
+      ctx.fillText('DRU ELECTRICAL TECHNOLOGY · สป69/16', 56, 72);
+      ctx.fillStyle = '#121316';
+      ctx.font = '700 40px sans-serif';
+      ctx.fillText(`ตารางเรียนวันอาทิตย์ · ภาคเรียนที่ ${term}`, 56, 126);
+      ctx.fillStyle = '#525760';
+      ctx.font = '500 22px sans-serif';
+      ctx.fillText('ห้อง สป13-302 · เวลาเรียน 07:00–18:00 / 19:00 น. (พัก 12:00–13:00 น.)', 56, 162);
 
-      items.forEach((c, i) => {
-        const y = HH + i * RH;
-        ctx.fillStyle = '#E7E5DE'; ctx.fillRect(54, y + RH - 12, W - 108, 2);
+      items.forEach((c, idx) => {
+        const y = headH + idx * rowH;
+        ctx.fillStyle = '#F5F4F0';
+        roundRect(ctx, 56, y, W - 112, rowH - 18, 20);
+        ctx.fill();
 
-        const ts = resolveTeachers(c), pair = ts.length > 1, sz = pair ? 96 : 114;
-        ts.slice(0, 2).forEach((t, ti) => {
-          const px = 54 + ti * (sz + 10), py = y + 20, im = imgs.get(getPortrait(t));
-          ctx.save(); ctx.beginPath(); ctx.rect(px, py, sz, sz); ctx.clip();
+        const ts = resolveTeachers(c).slice(0, 3);
+        const pSize = ts.length === 1 ? 116 : ts.length === 2 ? 96 : 74;
+        const gap = 8;
+        ts.forEach((t, ti) => {
+          const px = 78 + ti * (pSize + gap);
+          const py = y + Math.round((rowH - 18 - pSize) / 2);
+          const im = loaded.get(getPortrait(t));
+          ctx.save();
+          roundRect(ctx, px, py, pSize, pSize, 14);
+          ctx.clip();
           if (im) {
-            const sc = Math.max(sz / im.naturalWidth, sz / im.naturalHeight);
-            ctx.drawImage(im, px + (sz - im.naturalWidth * sc) / 2, py, im.naturalWidth * sc, im.naturalHeight * sc);
+            const sc = Math.max(pSize / im.naturalWidth, pSize / im.naturalHeight);
+            const dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+            ctx.drawImage(im, px + (pSize - dw) / 2, py, dw, dh);
           } else {
-            ctx.fillStyle = '#F5F4F0'; ctx.fillRect(px, py, sz, sz);
+            ctx.fillStyle = '#E7E5DE';
+            ctx.fillRect(px, py, pSize, pSize);
           }
           ctx.restore();
         });
 
-        const tx = pair ? 278 : 194;
-        ctx.fillStyle = '#1D4ED8'; ctx.font = '700 20px sans-serif';
-        ctx.fillText(`${c.code} · ${c.cr} หน่วยกิต · ${c.room || 'สป13-302'} ${c.section ? '· ' + c.section : ''}`, tx, y + 40);
-        ctx.fillStyle = '#111111'; ctx.font = '700 28px sans-serif';
-        ctx.fillText(c.name, tx, y + 76);
-        ctx.fillStyle = '#555555'; ctx.font = '500 20px sans-serif';
-        ctx.fillText(c.teacher || '-', tx, y + 108);
-        ctx.fillStyle = '#111111'; ctx.font = '600 19px sans-serif';
-        ctx.fillText(`${c.days || ''}  (${c.start && c.end ? c.start + '–' + c.end + ' น.' : '07:00–19:00 น.'})`.trim(), tx, y + 138);
+        const tx = 78 + ts.length * (pSize + gap) + 16;
+        ctx.fillStyle = '#1D4ED8';
+        ctx.font = '700 21px monospace';
+        ctx.fillText(`${c.code} · ${c.cr} นก. · ${c.room || 'สป13-302'} ${c.section || ''}`.trim(), tx, y + 42);
+        ctx.fillStyle = '#121316';
+        ctx.font = '700 28px sans-serif';
+        ctx.fillText(c.name, tx, y + 78);
+        ctx.fillStyle = '#525760';
+        ctx.font = '500 20px sans-serif';
+        ctx.fillText(c.teacher || '-', tx, y + 112);
+        ctx.fillStyle = '#121316';
+        ctx.font = '600 20px monospace';
+        ctx.fillText(`${c.days || ''}  ${c.start && c.end ? `${c.start}-${c.end}` : ''}`.trim(), tx, y + 144);
       });
 
-      ctx.fillStyle = '#8A8A8A'; ctx.font = '500 18px sans-serif';
-      ctx.fillText('สาขาวิชาเทคโนโลยีไฟฟ้า คณะวิทยาศาสตร์และเทคโนโลยี มรภ.ธนบุรี (สมุทรปราการ)', 54, H - 28);
+      ctx.fillStyle = '#8A909B';
+      ctx.font = '500 18px sans-serif';
+      ctx.fillText('สาขาวิชาเทคโนโลยีไฟฟ้า คณะวิทยาศาสตร์และเทคโนโลยี มรภ.ธนบุรี (สมุทรปราการ)', 56, H - 30);
 
-      try { dl(cv.toDataURL('image/png'), `timetable-ee69-${term.replace('/', '-')}.png`); showToast('บันทึกรูป PNG (1080px) เรียบร้อย'); }
-      catch { showToast('ไม่สามารถสร้างรูปได้ (ข้อจำกัดไฟล์ข้ามโดเมน)'); }
+      try {
+        dl(cv.toDataURL('image/png'), `timetable-ee69-${term.replace('/', '-')}.png`);
+        showToast('บันทึกรูป PNG เรียบร้อย');
+      } catch {
+        showToast('ไม่สามารถสร้างรูปได้เนื่องจากข้อจำกัดภาพข้ามโดเมน');
+      }
     }
 
     function exportJson() {
-      const url = URL.createObjectURL(new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), courses: state.courses, photos: state.photos }, null, 2)], { type: 'application/json' }));
-      dl(url, 'dru-ee69-g16-backup.json'); setTimeout(() => URL.revokeObjectURL(url), 1500); showToast('ดาวน์โหลดไฟล์สำรอง .json แล้ว');
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        courses: state.courses,
+        photos: state.photos,
+        attendance: state.attendance,
+        tasks: state.tasks
+      };
+      const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+      dl(url, 'dru-ee69-g16-backup.json');
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast('ดาวน์โหลดไฟล์สำรอง .json แล้ว');
     }
 
     function importJson(file) {
@@ -1844,79 +2683,200 @@
           if (!p || !Array.isArray(p.courses)) throw 0;
           const m = new Map(p.courses.filter(c => c && c.code).map(c => [c.code, c]));
           state.courses = state.courses.map(c => m.has(c.code) ? sanitizeCourse(c, m.get(c.code)) : c);
-          if (p.photos && typeof p.photos === 'object') for (const [k, v] of Object.entries(p.photos)) if (/^t([1-9]|10)$/.test(k) && isSafeImg(v)) state.photos[k] = v;
-          persist(); render(); showToast('กู้คืนข้อมูลเรียบร้อย');
-        } catch { showToast('ไฟล์สำรองไม่ถูกต้อง'); }
+          if (p.photos && typeof p.photos === 'object') {
+            for (const [k, v] of Object.entries(p.photos)) {
+              if (/^t([1-9]|1[01])$/.test(k) && isSafeImg(v)) state.photos[k] = v;
+            }
+          }
+          if (p.attendance && typeof p.attendance === 'object') {
+            state.attendance = { ...state.attendance, ...sanitizeAttendance(p.attendance) };
+          }
+          if (p.tasks && typeof p.tasks === 'object') {
+            state.tasks = { ...state.tasks, ...sanitizeTasks(p.tasks) };
+          }
+          persist();
+          render();
+          showToast('กู้คืนข้อมูลเรียบร้อย');
+        } catch {
+          showToast('ไฟล์สำรองไม่ถูกต้อง');
+        }
       };
       fr.readAsText(file);
     }
 
-    function resetDates() {
-      const m = new Map(INITIAL_COURSES.map(c => [c.code, c]));
-      state.courses = state.courses.map(c => { const b = m.get(c.code); return b ? { ...c, days: b.days, start: b.start, end: b.end, room: b.room, section: b.section, teacher: b.teacher } : c; });
-      persist(); render(); showToast('รีเซ็ตวันที่ตารางเรียนแล้ว (เกรดและรูปยังอยู่ครบ)');
+    function resetScheduleDates() {
+      const baseMap = new Map(INITIAL_COURSES.map(c => [c.code, c]));
+      state.courses = state.courses.map(c => {
+        const b = baseMap.get(c.code);
+        return b ? { ...c, days: b.days, start: b.start, end: b.end, room: b.room, section: b.section, teacher: b.teacher } : c;
+      });
+      persist();
+      render();
+      showToast('รีเซ็ตวันที่และข้อมูลผู้สอนกลับเป็นตารางจริงแล้ว');
     }
 
-    const dl = (href, name) => { const a = document.createElement('a'); a.href = href; a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
-    function showToast(msg) { const el = $('toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.add('hidden'), 2400); }
+    function dl(href, name) {
+      const a = document.createElement('a');
+      a.href = href;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
 
-    function setTab(t) {
-      state.tab = t;
-      document.querySelectorAll('[data-view]').forEach(el => {
-        const show = el.dataset.view === t;
-        el.classList.toggle('hidden', !show);
-        if (show) { el.classList.remove('view-anim'); void el.offsetWidth; el.classList.add('view-anim'); }
-      });
-      document.querySelectorAll('.tbtn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
-      render(); window.scrollTo({ top: 0, behavior: 'instant' });
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function applyTheme(theme) {
+      const t = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      $('meta-theme-color').setAttribute('content', t === 'dark' ? '#0D0E11' : '#FFFFFF');
+      $('theme-icon').innerHTML = t === 'dark'
+        ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      try { localStorage.setItem(THEME_KEY, t); } catch {}
+    }
+
+    function setTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll('[data-view]').forEach(el => el.classList.toggle('hidden', el.dataset.view !== tab));
+      document.querySelectorAll('.tbtn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function render() {
-      ({ overview: renderOverview, schedule: renderSchedule, plan: renderPlan, teachers: renderTeachers })[state.tab]?.();
+      if (state.tab === 'overview') renderOverview();
+      else if (state.tab === 'schedule') renderSchedule();
+      else if (state.tab === 'plan') renderPlan();
+      else if (state.tab === 'teachers') renderTeachers();
     }
 
     document.addEventListener('click', e => {
       const t = e.target, cl = s => t.closest(s);
-      if (cl('[data-toggle-theme]')) { const cur = document.documentElement.getAttribute('data-theme'); applyTheme(cur === 'dark' ? 'light' : 'dark'); return; }
+      if (cl('a.reg-link')) return;
+      if (cl('[data-toggle-theme]')) {
+        const cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+        return;
+      }
       if (cl('.tbtn[data-tab]')) return setTab(cl('.tbtn[data-tab]').dataset.tab);
+      if (cl('[data-tab-jump]')) return setTab(cl('[data-tab-jump]').dataset.tabJump);
       if (cl('[data-pick-sun]')) { state.selectedSundayIso = cl('[data-pick-sun]').dataset.pickSun; return renderOverview(); }
       if (cl('[data-reset-sun]')) { state.selectedSundayIso = null; return renderOverview(); }
       if (cl('[data-jump-term]')) { state.planTerm = cl('[data-jump-term]').dataset.jumpTerm; state.planStatus = 'ALL'; return setTab('plan'); }
+      if (cl('[data-set-sched]')) { state.scheduleTerm = cl('[data-set-sched]').dataset.setSched; return renderSchedule(); }
       if (cl('[data-set-term]')) { state.planTerm = cl('[data-set-term]').dataset.setTerm; return renderPlan(); }
       if (cl('[data-set-status]')) { state.planStatus = cl('[data-set-status]').dataset.setStatus; return renderPlan(); }
-      if (cl('[data-set-sched-term]')) { state.scheduleTerm = cl('[data-set-sched-term]').dataset.setSchedTerm; return renderSchedule(); }
-      if (cl('[data-view-photo]')) { const b = cl('[data-view-photo]'); return openPhotoModal(b.dataset.viewPhoto, b.dataset.viewPhotoName); }
+      if (cl('[data-copy-line-sun]')) return copyLineSunday(cl('[data-copy-line-sun]').dataset.copyLineSun);
+      if (cl('[data-copy-line-term]')) return copyLineTerm();
+      if (cl('[data-copy-line-tasks]')) return copyLineTasks();
+      if (cl('[data-clear-done-tasks]')) return clearDoneTasks();
+      if (cl('[data-toggle-task]')) { const [code, id] = cl('[data-toggle-task]').dataset.toggleTask.split('|'); return toggleTask(code, id); }
+      if (cl('[data-del-task]')) { const [code, id] = cl('[data-del-task]').dataset.delTask.split('|'); return deleteTask(code, id); }
+      if (cl('[data-toggle-att]')) { const [code, iso] = cl('[data-toggle-att]').dataset.toggleAtt.split('|'); return toggleAtt(code, iso); }
+      if (cl('[data-open-sim]')) { state.simMode = true; state.planTerm = '1/2569'; state.planStatus = 'ALL'; return setTab('plan'); }
+      if (cl('[data-toggle-sim]')) { state.simMode = !state.simMode; return renderPlan(); }
+      if (cl('[data-sim-clear]')) { state.simGrades = {}; renderPlanList(); return showToast('ล้างเกรดจำลองทั้งหมดแล้ว'); }
+      if (cl('[data-sim-target]')) {
+        const v = Number(cl('[data-sim-target]').dataset.simTarget);
+        if (v >= 1 && v <= 4) { state.simTarget = v; renderSimBanner(); }
+        return;
+      }
+      if (cl('[data-sim-grade]')) {
+        const [code, g] = cl('[data-sim-grade]').dataset.simGrade.split('|');
+        if (state.simGrades[code] === g) delete state.simGrades[code];
+        else state.simGrades[code] = g;
+        return renderPlanList();
+      }
+      if (cl('[data-view-photo]')) {
+        const el = cl('[data-view-photo]');
+        return openPhotoModal(el.dataset.viewPhoto, el.dataset.viewPhotoName);
+      }
       if (cl('[data-open-course]')) return openCourseModal(cl('[data-open-course]').dataset.openCourse);
       if (cl('[data-close-modal]') || t.id === 'modal-backdrop') return closeModal();
       if (cl('[data-pick-status]') && state.editingCourseCode) {
         const c = state.courses.find(x => x.code === state.editingCourseCode);
-        if (c) { c.status = cl('[data-pick-status]').dataset.pickStatus; if (c.status !== 'passed') c.grade = ''; persist(); openCourseModal(c.code); render(); }
+        if (c) {
+          c.status = cl('[data-pick-status]').dataset.pickStatus;
+          if (c.status !== 'passed') c.grade = '';
+          persist(); openCourseModal(c.code); render();
+        }
         return;
       }
       if (cl('[data-pick-grade]') && state.editingCourseCode) {
-        const c = state.courses.find(x => x.code === state.editingCourseCode), g = cl('[data-pick-grade]').dataset.pickGrade;
-        if (c) { c.grade = c.grade === g ? '' : g; if (c.grade) c.status = 'passed'; persist(); openCourseModal(c.code); render(); }
+        const c = state.courses.find(x => x.code === state.editingCourseCode);
+        if (c) {
+          const g = cl('[data-pick-grade]').dataset.pickGrade;
+          c.grade = c.grade === g ? '' : g;
+          if (c.grade) c.status = 'passed';
+          persist(); openCourseModal(c.code); render();
+        }
         return;
       }
       if (cl('[data-save-course]')) return saveCourse();
-      if (cl('[data-pick-photo]')) { state.pendingPhotoTeacherId = cl('[data-pick-photo]').dataset.pickPhoto; $('photo-file-input').value = ''; return $('photo-file-input').click(); }
-      if (cl('[data-clear-photo]')) { const id = cl('[data-clear-photo]').dataset.clearPhoto; delete state.photos[id]; persist(); render(); if (state.viewingTeacherId === id) openPhotoModal(id); return showToast('ลบรูปที่อัปโหลดแล้ว'); }
+      if (cl('[data-pick-photo]')) {
+        state.pendingPhotoTeacherId = cl('[data-pick-photo]').dataset.pickPhoto;
+        $('photo-file-input').value = '';
+        $('photo-file-input').click();
+        return;
+      }
+      if (cl('[data-clear-photo]')) {
+        const id = cl('[data-clear-photo]').dataset.clearPhoto;
+        delete state.photos[id];
+        persist(); render();
+        if (state.viewingTeacherId === id) openPhotoModal(id);
+        showToast('ลบรูปที่อัปโหลดแล้ว');
+        return;
+      }
+      if (cl('[data-export-ics]')) return exportIcs();
       if (cl('[data-export-png]')) return exportPng();
       if (cl('[data-export-json]')) return exportJson();
-      if (cl('[data-import-json]')) { $('backup-file-input').value = ''; return $('backup-file-input').click(); }
-      if (cl('[data-reset-schedule-dates]')) return resetDates();
+      if (cl('[data-import-json]')) { $('backup-file-input').value = ''; $('backup-file-input').click(); return; }
+      if (cl('[data-reset-schedule]')) return resetScheduleDates();
       if (cl('[data-download-icon]') && appIconUrl) { dl(appIconUrl, 'ee-sp69-16-icon.png'); showToast('ดาวน์โหลดไอคอนแอปแล้ว'); }
+    });
+
+    document.addEventListener('submit', e => {
+      const qForm = e.target.closest('[data-quick-task-form]');
+      if (qForm) {
+        e.preventDefault();
+        const code = qForm.elements.code?.value;
+        const text = qForm.elements.text?.value;
+        const due = qForm.elements.due?.value;
+        if (addTask(code, text, due)) { qForm.elements.text.value = ''; qForm.elements.due.value = ''; }
+        return;
+      }
+      const mForm = e.target.closest('[data-modal-task-form]');
+      if (mForm) {
+        e.preventDefault();
+        const code = mForm.dataset.modalTaskForm;
+        const text = mForm.elements.text?.value;
+        const due = mForm.elements.due?.value || '';
+        if (addTask(code, text, due)) {
+          mForm.elements.text.value = '';
+          if (mForm.elements.due) mForm.elements.due.value = '';
+        }
+      }
     });
 
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
     $('photo-file-input').addEventListener('change', e => handlePhoto(e.target.files?.[0]));
     $('backup-file-input').addEventListener('change', e => importJson(e.target.files?.[0]));
 
-    applyTheme((() => { try { return localStorage.getItem(THEME_KEY) || 'light'; } catch { return 'light'; } })());
-    buildAppIcon(); hydrate(); render(); probePhotos();
-
-    // Update live class time bar every 30 seconds on Overview
-    setInterval(() => { if (state.tab === 'overview') renderOverview(); }, 30000);
+    window.onload = function () {
+      applyTheme((() => { try { return localStorage.getItem(THEME_KEY) || 'light'; } catch { return 'light'; } })());
+      buildAppIcon();
+      hydrate();
+      render();
+      probePhotos();
+      setInterval(() => { if (state.tab === 'overview') renderOverview(); }, 30000);
+    };
   </script>
 </body>
 </html>
